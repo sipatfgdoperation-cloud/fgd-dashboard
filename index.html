@@ -521,6 +521,12 @@ function parseWorkbook(wb){
       const t=(r,k)=>K[k]==null||r[K[k]]==null?"":String(r[K[k]]).trim();
       defects=[];for(let i=hi+1;i<di.length;i++){const r=di[i]||[];const dept=t(r,"dept"),desc=t(r,"desc");if(!dept||!desc)continue;
         defects.push({day:toDay(K.d==null?null:r[K.d]),date:t(r,"d"),area:t(r,"area"),desc,dept:dept.toUpperCase().replace(/\s+/g,""),notif:t(r,"notif"),order:t(r,"order"),ptw:t(r,"ptw"),rem:t(r,"rem"),tgt:t(r,"tgt"),mc:t(r,"mc"),sr:i})}}}
+  /* counts come from the defect register itself (DEFECT_IMPORT), so pie, chips, TOTAL and list always match */
+  if(defects&&defects.length){const fs=fyStart(latest),cnt={};defects.forEach(x=>{if(x.day==null||x.day>=fs)cnt[x.dept]=(cnt[x.dept]||0)+1});
+    const names=issues.length?issues.map(i=>i.name):["BMD","EMD","TMD","CHP","C&I","OFFSITE","CIVIL"];
+    const key=n=>String(n).toUpperCase().replace(/\s+/g,"");
+    issues=names.map(n=>({name:n,val:cnt[key(n)]||0}));
+    Object.keys(cnt).forEach(k=>{if(!names.some(n=>key(n)===k))issues.push({name:k,val:cnt[k]})})}
   return{days,trucks,issues,defects,first:first_,latest,miss,hasCW:C.cw!=null}}
 /* ---------- calculations ---------- */
 let D=null;
