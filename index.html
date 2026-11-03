@@ -293,6 +293,41 @@ footer{background:var(--sec)!important}
 .issuesCard .irow.totchip{background:linear-gradient(90deg,#1B2B42,#2C4A72)!important;border-color:#1B2B42!important;padding:10px 24px!important;gap:14px;cursor:default}
 .issuesCard .irow.totchip span{color:#fff;letter-spacing:2px}
 .issuesCard .irow.totchip .n{color:#F6D97C!important;font-size:1.2em}
+
+/* Nov-26: bigger 660 MW, units same size as numbers, two availability circles, trend toggle */
+.uhead span{font-size:clamp(22px,2.2vw,30px)!important;padding:6px 18px!important;letter-spacing:2px!important;font-weight:900;border-width:2px!important}
+.prow b,.prow b small,.tv,.tv small{font-size:clamp(30px,2.6vw,40px)!important}
+.prow small,.tv small{font-size:inherit!important;font-weight:900!important;color:inherit!important;margin-left:6px}
+.prow b{color:var(--txt)}
+.gtitle{text-align:center;font-size:26px;font-weight:900;letter-spacing:1.5px;margin-top:12px}
+.gauge2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
+.gauge2 .gauge svg{width:100%!important;max-width:220px;height:auto!important}
+.gauge2 .glabel{font-size:20px!important;letter-spacing:1px;color:var(--sub)}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.avseg button{font-size:18px!important;padding:8px 16px!important}
+@media (max-width:700px){.uhead span{font-size:18px!important;padding:4px 12px!important}.prow b,.prow b small,.tv,.tv small{font-size:24px!important}.gauge2 .glabel{font-size:15px!important}.gtitle{font-size:20px}.avseg button{font-size:14px!important;padding:6px 10px!important}}
+.prow{flex-wrap:wrap;row-gap:2px}
+.prow>span{white-space:nowrap}
+.prow b{margin-left:auto;text-align:right}
+.avseg button{font-size:20px!important;padding:10px 20px!important}
+@media (max-width:700px){.avseg button{font-size:15px!important;padding:7px 12px!important}}
+.tn .wsp{white-space:nowrap;font-size:18px}
+@media (max-width:700px){.tn .wsp{font-size:16px}}
+
+/* Nov-26 b: bolder circle labels, larger 660 MW */
+.gauge2 .glabel{font-size:24px!important;font-weight:900!important;letter-spacing:1.5px;color:var(--txt)!important}
+.uhead span{font-size:clamp(26px,2.6vw,36px)!important;padding:6px 20px!important}
+@media (max-width:700px){.gauge2 .glabel{font-size:17px!important}.uhead span{font-size:21px!important}}
+
+/* feedback button + box */
+.fbbtn{cursor:pointer;border:2px solid #F6D97C;background:rgba(255,255,255,.08);color:#F6D97C;border-radius:999px;padding:8px 22px;font-size:20px;font-weight:900;letter-spacing:1.5px;transition:background .2s,color .2s}
+.fbbtn:hover{background:#F6D97C;color:#1B2B42}
+.fbdlg{max-width:760px!important;width:96vw}.fbbody iframe{display:block;width:100%;height:min(78vh,820px);border:0;background:#fff}
+footer{align-items:center}
+@media (max-width:700px){.fbbtn{font-size:16px;padding:7px 16px}}
+
+.leg i.stU{background:repeating-linear-gradient(45deg,#B8C2D0 0 5px,#E3E8EF 5px 12px)!important;border:1.5px solid #8D99AB}
+.leg i.stF{background:repeating-linear-gradient(45deg,#F2A3A6 0 5px,#FDE3E4 5px 12px)!important;border:1.5px solid #E5484D}
 </style></head><body>
 <div class="band">
   <div class="photo" id="slides"><i class="s on"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i></div>
@@ -324,24 +359,27 @@ footer{background:var(--sec)!important}
     <div class="units" id="units"></div>
     <h2>COMMON SYSTEM PARAMETERS<small id="cmSub"></small></h2>
     <div class="groups" id="groups"></div>
-    <h2 id="trTitle">INFOGRAPHICS<small id="trSub"></small></h2>
-    <div class="card"><h3>FGD AVAILABILITY TREND</h3><p>Tap a bar to see the value</p>
-      <div class="leg"><span><i style="background:linear-gradient(#3F86F2,#A9CBFF)"></i>UNIT-1</span><span><i style="background:linear-gradient(#F59A45,#FFD6AC)"></i>UNIT-2</span><span><i style="background:linear-gradient(#2FB37E,#A6E6C9)"></i>UNIT-3</span></div>
+    <h2 id="trTitle">TREND<small id="trSub"></small></h2>
+    <div class="card"><h3>FGD AVAILABILITY – STANDALONE</h3><p>Tap a bar to see the value</p>
+      <div class="leg"><span><i style="background:linear-gradient(#3F86F2,#A9CBFF)"></i>UNIT-1</span><span><i style="background:linear-gradient(#F59A45,#FFD6AC)"></i>UNIT-2</span><span><i style="background:linear-gradient(#2FB37E,#A6E6C9)"></i>UNIT-3</span><span><i class="stF"></i>FGD NOT IN SERVICE</span></div>
       <div class="chart" id="chAvail"></div></div>
-    <div class="card" style="border-top-color:var(--apc)"><h3>APC TREND</h3><p id="apcSub"></p><div class="leg"><span><i style="background:linear-gradient(#8A7CF0,#D3CCFF)"></i>APC (%)</span><span><i style="background:#14A39A;height:5px;vertical-align:4px"></i>TREND LINE</span></div><div class="chart" id="chApc"></div></div>
+    <div class="card"><h3>FGD AVAILABILITY – W.R.T. UNIT</h3><p>Tap a bar to see the value</p>
+      <div class="leg"><span><i style="background:linear-gradient(#3F86F2,#A9CBFF)"></i>UNIT-1</span><span><i style="background:linear-gradient(#F59A45,#FFD6AC)"></i>UNIT-2</span><span><i style="background:linear-gradient(#2FB37E,#A6E6C9)"></i>UNIT-3</span><span><i class="stU"></i>UNIT NOT IN SERVICE</span><span><i class="stF"></i>FGD NOT IN SERVICE</span></div><div class="chart" id="chAvailU"></div></div>
+    <div class="card" style="border-top-color:var(--apc)"><h3>APC</h3><p id="apcSub"></p><div class="leg"><span><i style="background:linear-gradient(#8A7CF0,#D3CCFF)"></i>APC (%)</span><span><i style="background:#14A39A;height:5px;vertical-align:4px"></i>TREND LINE</span></div><div class="chart" id="chApc"></div></div>
     <h2>SYSTEM WISE ISSUES</h2>
     <div class="card issuesCard" style="border-top-color:var(--red)"><div class="chart" id="chIss"></div><div class="ilist" id="iList"></div></div>
     <h2>DASHBOARD GUIDE</h2>
     <div class="card howto"><ul>
-      <li><b>Daily:</b> Latest date by default; infographic shows the previous 7 days (± 7 days for a selected date).</li>
-      <li><b>Monthly:</b> 1st of the month to the selected date; infographic shows every day of the month.</li>
-      <li><b>Yearly:</b> Financial year from 01-Apr to the selected date; infographic shows month-wise values.</li>
+      <li><b>Daily:</b> Latest date by default; trend shows the previous 7 days (± 7 days for a selected date).</li>
+      <li><b>Monthly:</b> 1st of the month to the selected date; trend shows every day of the month.</li>
+      <li><b>Yearly:</b> Financial year from 01-Apr to the selected date; trend shows month-wise values.</li>
     </ul></div>
   </div>
 </div>
 <div class="upbar"><div><b>SHIFT ENGINEERS</b><span id="updBy"></span></div><button class="btn up" id="openUpd" type="button">⬆ UPLOAD</button></div>
-<div class="teamstrip" aria-label="Heartfelt thanks to Team FGD"><div class="ttag">HEARTFELT THANKS TO TEAM FGD</div><div class="tflow"><div class="ttrack"><span>Shri Pushpendra Kumar Chaurasia<em>DGM</em></span><b>✦</b><span>Shri Manas Ranjan Behera<em>DGM</em></span><b>✦</b><span>Shri Dheer Singh Meena<em>DGM</em></span><b>✦</b><span>Shri Rajat Kumar Katiyar<em>Engineer</em></span><b>✦</b><span>Shri Ashish Gupta<em>Engineer</em></span><b>✦</b><span>Shri Dev Prabhakar Tiwari<em>Senior Manager</em></span><b>✦</b><span>Shri Kamlesh Prasad Shahu<em>Assistant Manager</em></span><b>✦</b><span>Shri Aman Yadav<em>Engineer</em></span><b>✦</b><span>Shri Rohit Kumar Singh<em>Engineer</em></span><b>✦</b><span>Shri Ramkishor Meena<em>Engineer</em></span><b>✦</b><span>Shri Jethwani Ravikumar Devandas<em>Engineer</em></span><b>✦</b><span>Shri Udit Narayan Verma<em>Engineer</em></span><b>✦</b><span>Shri Rajat Srivastava<em>Sr. Asst. Engineer</em></span><b>✦</b><span>Shri Rajat Sharma<em>Sr. Asst. Engineer</em></span><b>✦</b><span>Shri Vikas Kumar<em>Sr. Asst. Engineer</em></span><b>✦</b><span>Shri Harsh Verdhan Singh Dhawan<em>Sr. Asst. Engineer</em></span><b>✦</b><span aria-hidden="true" class="dup"><span>Shri Pushpendra Kumar Chaurasia<em>DGM</em></span><b>✦</b><span>Shri Manas Ranjan Behera<em>DGM</em></span><b>✦</b><span>Shri Dheer Singh Meena<em>DGM</em></span><b>✦</b><span>Shri Rajat Kumar Katiyar<em>Engineer</em></span><b>✦</b><span>Shri Ashish Gupta<em>Engineer</em></span><b>✦</b><span>Shri Dev Prabhakar Tiwari<em>Senior Manager</em></span><b>✦</b><span>Shri Kamlesh Prasad Shahu<em>Assistant Manager</em></span><b>✦</b><span>Shri Aman Yadav<em>Engineer</em></span><b>✦</b><span>Shri Rohit Kumar Singh<em>Engineer</em></span><b>✦</b><span>Shri Ramkishor Meena<em>Engineer</em></span><b>✦</b><span>Shri Jethwani Ravikumar Devandas<em>Engineer</em></span><b>✦</b><span>Shri Udit Narayan Verma<em>Engineer</em></span><b>✦</b><span>Shri Rajat Srivastava<em>Sr. Asst. Engineer</em></span><b>✦</b><span>Shri Rajat Sharma<em>Sr. Asst. Engineer</em></span><b>✦</b><span>Shri Vikas Kumar<em>Sr. Asst. Engineer</em></span><b>✦</b><span>Shri Harsh Verdhan Singh Dhawan<em>Sr. Asst. Engineer</em></span><b>✦</b></span></div></div></div>
-<footer><span>Created by <b>Mridul Kanti Baruri</b> · 109384 · Operation · NTPC Sipat</span><span>FGD Stage-I</span></footer>
+<div class="teamstrip" aria-label="Heartfelt thanks to Team FGD"><div class="ttag">HEARTFELT THANKS TO TEAM FGD</div><div class="tflow"><div class="ttrack"><span>Shri Pushpendra Kumar Chaurasia<em>DGM</em></span><b>✦</b><span>Shri Dheer Singh Meena<em>DGM</em></span><b>✦</b><span>Shri Manas Ranjan Behera<em>DGM</em></span><b>✦</b><span>Shri Rajat Kumar Katiyar<em>Engineer</em></span><b>✦</b><span>Shri Ashish Gupta<em>Engineer</em></span><b>✦</b><span>Shri Dev Prabhakar Tiwari<em>Senior Manager</em></span><b>✦</b><span>Shri Kamlesh Prasad Shahu<em>Assistant Manager</em></span><b>✦</b><span>Shri Aman Yadav<em>Engineer</em></span><b>✦</b><span>Shri Rohit Kumar Singh<em>Engineer</em></span><b>✦</b><span>Shri Ramkishor Meena<em>Engineer</em></span><b>✦</b><span>Shri Jethwani Ravikumar Devandas<em>Engineer</em></span><b>✦</b><span>Shri Udit Narayan Verma<em>Engineer</em></span><b>✦</b><span>Shri Rajat Srivastava<em>Sr. Asst. Engineer</em></span><b>✦</b><span>Shri Rajat Sharma<em>Sr. Asst. Engineer</em></span><b>✦</b><span>Shri Vikas Kumar<em>Sr. Asst. Engineer</em></span><b>✦</b><span>Shri Harsh Verdhan Singh Dhawan<em>Sr. Asst. Engineer</em></span><b>✦</b><span aria-hidden="true" class="dup"><span>Shri Pushpendra Kumar Chaurasia<em>DGM</em></span><b>✦</b><span>Shri Dheer Singh Meena<em>DGM</em></span><b>✦</b><span>Shri Manas Ranjan Behera<em>DGM</em></span><b>✦</b><span>Shri Rajat Kumar Katiyar<em>Engineer</em></span><b>✦</b><span>Shri Ashish Gupta<em>Engineer</em></span><b>✦</b><span>Shri Dev Prabhakar Tiwari<em>Senior Manager</em></span><b>✦</b><span>Shri Kamlesh Prasad Shahu<em>Assistant Manager</em></span><b>✦</b><span>Shri Aman Yadav<em>Engineer</em></span><b>✦</b><span>Shri Rohit Kumar Singh<em>Engineer</em></span><b>✦</b><span>Shri Ramkishor Meena<em>Engineer</em></span><b>✦</b><span>Shri Jethwani Ravikumar Devandas<em>Engineer</em></span><b>✦</b><span>Shri Udit Narayan Verma<em>Engineer</em></span><b>✦</b><span>Shri Rajat Srivastava<em>Sr. Asst. Engineer</em></span><b>✦</b><span>Shri Rajat Sharma<em>Sr. Asst. Engineer</em></span><b>✦</b><span>Shri Vikas Kumar<em>Sr. Asst. Engineer</em></span><b>✦</b><span>Shri Harsh Verdhan Singh Dhawan<em>Sr. Asst. Engineer</em></span><b>✦</b></span></div></div></div>
+<footer><span>Created by <b>Mridul Kanti Baruri</b> · 109384 · Operation · NTPC Sipat</span><button class="fbbtn" id="fbBtn" type="button">✉ SHARE YOUR FEEDBACK</button></footer>
+<dialog id="fbDlg" class="fbdlg"><div class="dh">SHARE YOUR FEEDBACK<button class="x" id="fbClose" aria-label="Close">×</button></div><div class="fbbody" id="fbBody"></div></dialog>
 <dialog id="updDlg">
   <div class="dh">UPLOAD LOGBOOK<button class="x" id="updClose" aria-label="Close">×</button></div>
   <div class="db">
@@ -442,15 +480,15 @@ function parseWorkbook(wb){
 let D=null;
 function* range(a,b){for(let d=a;d<=b;d++)yield d}
 function unitKpi(u,a,b,daily){
-  let lS=0,lN=0,iS=0,iN=0,oS=0,oN=0,eS=0,eN=0,pS=0,pN=0,fr=0,ur=0,any=false;
+  let lS=0,lN=0,iS=0,iN=0,oS=0,oN=0,eS=0,eN=0,pS=0,pN=0,fr=0,ur=0,nd=0,any=false;
   for(const d of range(a,b)){const r=D.days[d];if(!r)continue;
     if(r.load[u]!=null){lS+=r.load[u];lN++}
     if(r.op[u]!=null){pS+=r.op[u];pN++}
-    const f=r.fr[u];if(f!=null){any=true;fr+=f;ur+=(r.ur[u]!=null?r.ur[u]:24)}
+    const f=r.fr[u];if(f!=null){any=true;nd++;fr+=f;ur+=(r.ur[u]!=null?r.ur[u]:24)}
     if(f!=null&&f>0){if(r.sin[u]!=null){iS+=r.sin[u];iN++}if(r.sout[u]!=null){oS+=r.sout[u];oN++}
       if(r.sin[u]!=null&&r.sout[u]!=null&&r.sin[u]>0){eS+=(r.sin[u]-r.sout[u])/r.sin[u];eN++}}}
   const rd=D.days[a];const nis=daily&&rd&&rd.fr[u]===0;
-  return{load:lN?lS/lN:null,sin:iN?iS/iN:null,sout:oN?oS/oN:null,eff:eN?eS/eN*100:null,op:pN?pS/pN:null,fr,ur,avail:any&&ur>0?fr/ur*100:null,nis}}
+  return{load:lN?lS/lN:null,sin:iN?iS/iN:null,sout:oN?oS/oN:null,eff:eN?eS/eN*100:null,op:pN?pS/pN:null,fr,ur,avail:any&&ur>0?Math.min(100,fr/ur*100):null,sa:any&&nd?Math.min(100,fr/(24*nd)*100):null,uoff:any&&ur<=0,foff:any&&ur>0&&fr<=0,nis}}
 function common(a,b){const s={fmu:0,umu:0,water:0,cw:0,gp:0,lc:0,wbm:0,dew:0,gs:0,gt:0,lr:0,lt:0};
   for(const d of range(a,b)){const r=D.days[d];if(r)for(const k of["fmu","umu","water","cw","gp","lc","wbm","dew"])if(r[k]!=null)s[k]+=r[k];
     const t=D.trucks[d];if(t)for(const k of["gs","gt","lr","lt"])if(t[k]!=null)s[k]+=t[k]}
@@ -478,7 +516,12 @@ function barChart(pts,series,o){
   for(let k=0;k<=4;k++){const y=T+(H-T-B)*(1-k/4);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--grid)" stroke-dasharray="${k?"6 6":""}"/><text x="${L-10}" y="${y+7}" text-anchor="end" font-size="25" font-weight="800" fill="var(--sub)">${nf(ymax*k/4,ymax<1?2:ymax<10?1:0)}</text>`}
   g+=`<text x="${L}" y="${T-14}" font-size="23" font-weight="800" fill="var(--sub)">${esc(o.unit||"")}</text>`;
   const ns=series.length,gw=bw*.78,sw=gw/ns;
-  pts.forEach((p,i)=>{series.forEach((s,j)=>{const v=s.vals[i];if(v==null)return;const hh=(H-T-B)*Math.min(v,ymax)/ymax;
+  if(series.some(s=>s.stat))g+=`<defs><pattern id="hU${o.id}" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#E3E8EF"/><rect width="5" height="12" fill="#B8C2D0"/></pattern><pattern id="hF${o.id}" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#FDE3E4"/><rect width="5" height="12" fill="#F2A3A6"/></pattern></defs>`;
+  pts.forEach((p,i)=>{series.forEach((s,j)=>{const v=s.vals[i];
+      if(v==null&&s.stat&&s.stat[i]){const st=s.stat[i],x=L+bw*i+(bw-gw)/2+j*sw,w=Math.max(1,sw-2),hh=H-T-B,lbl=st==="U"?"UNIT NOT IN SERVICE":"FGD NOT IN SERVICE";
+        g+=`<rect x="${x.toFixed(1)}" y="${T}" width="${w.toFixed(1)}" height="${hh}" rx="${Math.min(8,sw/3).toFixed(1)}" fill="url(#h${st}${o.id})" stroke="${st==="U"?"#8D99AB":"#E5484D"}" stroke-width="1.5" class="hit" data-tip="${esc(s.name)}|${esc(p.l1+" "+p.l2)}|${lbl}"></rect>`;
+        if(w>=26)g+=`<text transform="translate(${(x+w/2+8).toFixed(1)} ${(T+hh/2).toFixed(1)}) rotate(-90)" text-anchor="middle" font-size="${Math.min(22,w*.62).toFixed(0)}" font-weight="900" fill="${st==="U"?"#4F5D72":"#C0262B"}" pointer-events="none">${lbl}</text>`;return}
+      if(v==null)return;const hh=(H-T-B)*Math.min(v,ymax)/ymax;
       const x=L+bw*i+(bw-gw)/2+j*sw;g+=`<rect x="${x.toFixed(1)}" y="${(H-B-hh).toFixed(1)}" width="${Math.max(1,sw-2).toFixed(1)}" height="${hh.toFixed(1)}" rx="${Math.min(8,sw/3).toFixed(1)}" fill="url(#g${o.id}${j})" class="hit" data-tip="${esc(s.name)}|${esc(p.l1+" "+p.l2)}|${nf(v,o.dec==null?1:o.dec)} ${esc(o.unit||"")}${o.extra?"|"+esc(o.extra(i)):""}"></rect>`});
     const cx=L+bw*(i+.5);
     g+=`<text x="${cx.toFixed(1)}" y="${H-B+32}" text-anchor="middle" font-size="${n>20?22:26}" font-weight="900" fill="var(--txt)">${esc(p.l1)}</text><text x="${cx.toFixed(1)}" y="${H-B+58}" text-anchor="middle" font-size="${n>20?16:19}" font-weight="800" fill="var(--sub)">${esc(p.l2)}</text>`});
@@ -489,7 +532,7 @@ function barChart(pts,series,o){
 /* availability circle: coloured sector sweeps clockwise from 12 o'clock (like a clock hand) */
 const SECT=(cx,cy,R,p)=>{if(p<=0)return"";if(p>=99.995)return`M${cx},${cy-R} A${R},${R} 0 1 1 ${cx-0.01},${cy-R} Z`;
   const a=2*Math.PI*p/100,x=cx+R*Math.sin(a),y=cy-R*Math.cos(a);return`M${cx},${cy} L${cx},${cy-R} A${R},${R} 0 ${p>50?1:0} 1 ${x.toFixed(2)},${y.toFixed(2)} Z`};
-function gauge(pct,color,id){
+function gauge(pct,color,id,msg){
   const p=pct==null?0:Math.max(0,Math.min(100,pct)),cx=100,cy=100,R=87;
   const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   let ticks="";for(let k=0;k<40;k++)ticks+=`<line x1="${cx}" y1="${cy-99}" x2="${cx}" y2="${cy-(k%5?95:92.5)}" stroke="${color}" stroke-opacity="${k%5?.3:.8}" stroke-width="${k%5?1.3:2.2}" stroke-linecap="round" transform="rotate(${k*9} ${cx} ${cy})"/>`;
@@ -501,7 +544,7 @@ function gauge(pct,color,id){
   ${ticks}<g filter="url(#gs${id})"><circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--panel)"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="${color}" fill-opacity=".14"/>
   <path class="gsect" d="${SECT(cx,cy,R,start)}" fill="url(#gf${id})"/></g>
   <circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#gl${id})" pointer-events="none"/><circle cx="${cx}" cy="${cy}" r="${R-1}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
-  <text x="${cx}" y="${cy+13}" text-anchor="middle" font-size="${fin.length>5?32:38}" font-weight="900" fill="var(--txt)" stroke="var(--panel)" stroke-width="6" stroke-linejoin="round" paint-order="stroke"><tspan class="gnum" data-v="${pct==null?"":p}">${reduce||pct==null?fin:"0.00"}</tspan><tspan font-size="22" dx="1">%</tspan></text></svg>`}
+  ${msg?`<text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="19" font-weight="900" fill="var(--txt)">${msg.split(" ").slice(0,2).join(" ")}</text><text x="${cx}" y="${cy+20}" text-anchor="middle" font-size="19" font-weight="900" fill="var(--txt)">${msg.split(" ").slice(2).join(" ")}</text>`:""}<text ${msg?"display=\"none\"":""} x="${cx}" y="${cy+13}" text-anchor="middle" font-size="${fin.length>5?32:38}" font-weight="900" fill="var(--txt)" stroke="var(--panel)" stroke-width="6" stroke-linejoin="round" paint-order="stroke"><tspan class="gnum" data-v="${pct==null?"":p}">${reduce||pct==null?fin:"0.00"}</tspan><tspan font-size="22" dx="1">%</tspan></text></svg>`}
 function countUp(){const els=[...document.querySelectorAll(".gnum")].filter(e=>e.dataset.v!=="");if(!els.length)return;
   const ss=els.map(e=>e.closest("svg").querySelector(".gsect"));
   const set=(i,v)=>{els[i].textContent=v.toFixed(2);if(ss[i])ss[i].setAttribute("d",SECT(100,100,87,v))};
@@ -572,10 +615,10 @@ function render(){
   let uh="";
   for(let u=0;u<3;u++){const k=unitKpi(u,P.a,P.b,daily);
     const sox=(v,unit,d)=>k.nis?`<span class="tag nis">FGD NOT IN SERVICE</span>`:val(v,unit,d);
-    const rows=[["AVERAGE LOAD",k.load==null?"—":val(k.load,"MW")],["SOx INLET",sox(k.sin,"mg/Nm³")],["SOx OUTLET",sox(k.sout,"mg/Nm³")],
-      ["SOx REMOVAL EFFICIENCY",sox(k.eff,"%",2)],["OPACITY",k.op==null?"—":val(k.op,"mg/Nm³")]];
+    const rows=[["AVG. LOAD",k.load==null?"—":val(k.load,"MW")],["AVG. SOx INLET",sox(k.sin,"mg/Nm³")],["AVG. SOx OUTLET",sox(k.sout,"mg/Nm³")],
+      ["SOx REMOVAL EFFICIENCY",sox(k.eff,"%",2)],["AVG. OPACITY",k.op==null?"—":val(k.op,"mg/Nm³")]];
     uh+=`<section class="unit" style="--uc:${UC[u]}"><div class="uhead">UNIT-${u+1}<span>660 MW</span></div>
-      <div class="gauge">${gauge(k.avail,UC[u],u)}<div class="glabel">FGD AVAILABILITY</div><div class="gsub">FGD RUN ${nf(k.fr,1)} Hrs</div></div>
+      <div class="gtitle">FGD AVAILABILITY</div><div class="gauge2"><div class="gauge">${k.fr<=0&&k.sa!=null?gauge(null,UC[u],u+"s","FGD NOT IN SERVICE"):gauge(k.sa,UC[u],u+"s")}<div class="glabel">STANDALONE</div></div><div class="gauge">${k.uoff?gauge(null,UC[u],u+"r","UNIT NOT IN SERVICE"):k.foff?gauge(null,UC[u],u+"r","FGD NOT IN SERVICE"):gauge(k.avail,UC[u],u+"r")}<div class="glabel">W.R.T. UNIT</div></div></div>
       ${rows.map(r=>`<div class="prow"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("")}</section>`}
   $("units").innerHTML=uh;countUp();
 
@@ -587,17 +630,24 @@ function render(){
    `<section class="grp" style="--gc:var(--gyp)"><div class="gh">● GYPSUM</div>${tile("GYPSUM PRODUCED",c.gp,"MT",tot)}${tile("GYPSUM SOLD",c.gs,"MT",nf(c.gt,0)+" trucks")}</section>`+
    `<section class="grp" style="--gc:var(--run)"><div class="gh">● RUNNING HOURS</div>${tile("WET BALL MILL RUN",c.wbm,"Hrs",tot)}${tile("DEWATERING RUN",c.dew,"Hrs",tot,1,false,"var(--dew)")}</section>`;
   /* trends */
-  const tt=view==="YEARLY"?"FY "+Y(fs)+"-"+String(Y(fs)+1).slice(2):view==="MONTHLY"?MON[M(P.ms)]+" "+Y(P.ms):"AROUND "+fD(P.a);
-  $("trTitle").firstChild.nodeValue="INFOGRAPHICS · "+tt;
+  const tt=view==="YEARLY"?"FY "+Y(fs)+"-"+String(Y(fs)+1).slice(2):view==="MONTHLY"?MON[M(P.ms)]+" "+Y(P.ms):fD(P.a);
+  $("trTitle").firstChild.nodeValue="TREND · "+tt;
   $("trSub").textContent=view==="YEARLY"?"ONE BAR PER MONTH, APR → "+MON[M(P.b)]:view==="MONTHLY"?"EVERY DAY OF THE MONTH":(selDate!=null?"SELECTED DATE ± 7 DAYS":"LATEST DATE − 7 DAYS");
-  const av=[0,1,2].map(u=>P.pts.map(p=>{if(p.a>D.latest)return null;let f=0,r=0,any=false;for(const d of range(p.a,p.b)){const x=D.days[d];if(!x||x.fr[u]==null)continue;any=true;f+=x.fr[u];r+=x.ur[u]!=null?x.ur[u]:24}return any&&r>0?f/r*100:null}));
-  $("chAvail").innerHTML=barChart(P.pts,[0,1,2].map(u=>({name:"UNIT-"+(u+1),grad:SOFT[u],vals:av[u]})),{ymax:100,unit:"%",title:"FGD availability trend",id:"a"});
+  LASTP=P;drawAvail();
   const apcU=[];const apc=P.pts.map(p=>{let s=0,u=0,any=false;for(const d of range(p.a,p.b)){const x=D.days[d];if(x&&x.fmu!=null){s+=x.fmu;any=true;if(x.umu!=null)u+=x.umu}}apcU.push(u>0?s/u*100:null);return any?s:null});
   $("apcSub").textContent="Total "+nf(c.fmu,4)+" MU · APC "+nf(c.apc,4)+" % · Tap a bar to see the value";
   $("chApc").innerHTML=barChart(P.pts,[{name:"APC",grad:APC_SOFT,vals:apcU}],{unit:"%",line:true,dec:4,title:"APC trend",id:"p",extra:i=>apc[i]==null?"":"FGD consumption "+nf(apc[i],4)+" MU"});
   $("chIss").innerHTML=donut(D.issues,ISSEL);
   $("iList").innerHTML=D.issues.map((it,k)=>`<div class="irow hit pslice chip" data-k="${esc(it.name)}" data-big="1" data-c="${ISS_COL[k%8]}" data-tip="x" style="--ic:${ISS_COL[k%8]}"><span><i style="background:radial-gradient(circle at 35% 30%,${shade(ISS_COL[k%8],.35)},${ISS_COL[k%8]} 60%,${shade(ISS_COL[k%8],-.2)})"></i>${esc(it.name)}</span><span class="n">${it.val==null?"—":it.val}</span></div>`).join("")+`<div class="irow totchip"><span>TOTAL</span><span class="n">${D.issues.reduce((t,i)=>t+(i.val||0),0)}</span></div>`;
   $("main").hidden=false}
+let LASTP=null;
+function drawAvail(){const P=LASTP;if(!P)return;const SA=[],WR=[],ST=[],SS=[];
+  for(let u=0;u<3;u++){SA[u]=[];WR[u]=[];ST[u]=[];SS[u]=[];P.pts.forEach((p,i)=>{let f=0,r=0,n=0;if(p.a<=D.latest)for(const d of range(p.a,p.b)){const x=D.days[d];if(!x||x.fr[u]==null)continue;n++;f+=x.fr[u];r+=x.ur[u]!=null?x.ur[u]:24}
+    if(!n){SA[u][i]=WR[u][i]=ST[u][i]=SS[u][i]=null;return}
+    if(f<=0){SA[u][i]=null;SS[u][i]="F"}else{SA[u][i]=Math.min(100,f/(24*n)*100);SS[u][i]=null}
+    if(r<=0){WR[u][i]=null;ST[u][i]="U"}else if(f<=0){WR[u][i]=null;ST[u][i]="F"}else{WR[u][i]=Math.min(100,f/r*100);ST[u][i]=null}})}
+  $("chAvail").innerHTML=barChart(P.pts,[0,1,2].map(u=>({name:"UNIT-"+(u+1),grad:SOFT[u],vals:SA[u],stat:SS[u]})),{ymax:100,unit:"%",title:"FGD availability – standalone",id:"a",dec:2});
+  $("chAvailU").innerHTML=barChart(P.pts,[0,1,2].map(u=>({name:"UNIT-"+(u+1),grad:SOFT[u],vals:WR[u],stat:ST[u]})),{ymax:100,unit:"%",title:"FGD availability – w.r.t. unit",id:"u",dec:2})}
 /* ---------- controls ---------- */
 document.querySelectorAll("#viewSeg button").forEach(b=>b.addEventListener("click",()=>{view=b.dataset.v;if(view!=="MONTHLY")selMonth=null;render()}));
 const clampD=d=>Math.max(D.first,Math.min(D.latest,d));
