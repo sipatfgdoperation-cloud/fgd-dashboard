@@ -328,6 +328,10 @@ footer{align-items:center}
 
 .leg i.stU{background:repeating-linear-gradient(45deg,#B8C2D0 0 5px,#E3E8EF 5px 12px)!important;border:1.5px solid #8D99AB}
 .leg i.stF{background:repeating-linear-gradient(45deg,#F2A3A6 0 5px,#FDE3E4 5px 12px)!important;border:1.5px solid #E5484D}
+
+.tag.uns{background:#6B7A90;color:#fff}
+
+.fbalt{text-align:center;padding:10px;font-size:16px}.fbalt a{color:#1565C0;font-weight:800}
 </style></head><body>
 <div class="band">
   <div class="photo" id="slides"><i class="s on"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i></div>
@@ -615,8 +619,8 @@ function render(){
   let uh="";
   for(let u=0;u<3;u++){const k=unitKpi(u,P.a,P.b,daily);
     const sox=(v,unit,d)=>k.nis?`<span class="tag nis">FGD NOT IN SERVICE</span>`:val(v,unit,d);
-    const rows=[["AVG. LOAD",k.load==null?"—":val(k.load,"MW")],["AVG. SOx INLET",sox(k.sin,"mg/Nm³")],["AVG. SOx OUTLET",sox(k.sout,"mg/Nm³")],
-      ["SOx REMOVAL EFFICIENCY",sox(k.eff,"%",2)],["AVG. OPACITY",k.op==null?"—":val(k.op,"mg/Nm³")]];
+    const rows=[["AVG. LOAD",k.uoff?`<span class="tag uns">UNIT NOT IN SERVICE</span>`:k.load==null?"—":val(k.load,"MW")],["AVG. SOx INLET",sox(k.sin,"mg/Nm³")],["AVG. SOx OUTLET",sox(k.sout,"mg/Nm³")],
+      ["SOx REMOVAL EFFICIENCY",sox(k.eff,"%",2)],["AVG. OPACITY",k.nis?`<span class="tag nis">FGD NOT IN SERVICE</span>`:k.op==null?"—":val(k.op,"mg/Nm³")]];
     uh+=`<section class="unit" style="--uc:${UC[u]}"><div class="uhead">UNIT-${u+1}<span>660 MW</span></div>
       <div class="gtitle">FGD AVAILABILITY</div><div class="gauge2"><div class="gauge">${k.fr<=0&&k.sa!=null?gauge(null,UC[u],u+"s","FGD NOT IN SERVICE"):gauge(k.sa,UC[u],u+"s")}<div class="glabel">STANDALONE</div></div><div class="gauge">${k.uoff?gauge(null,UC[u],u+"r","UNIT NOT IN SERVICE"):k.foff?gauge(null,UC[u],u+"r","FGD NOT IN SERVICE"):gauge(k.avail,UC[u],u+"r")}<div class="glabel">W.R.T. UNIT</div></div></div>
       ${rows.map(r=>`<div class="prow"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("")}</section>`}
@@ -648,6 +652,10 @@ function drawAvail(){const P=LASTP;if(!P)return;const SA=[],WR=[],ST=[],SS=[];
     if(r<=0){WR[u][i]=null;ST[u][i]="U"}else if(f<=0){WR[u][i]=null;ST[u][i]="F"}else{WR[u][i]=Math.min(100,f/r*100);ST[u][i]=null}})}
   $("chAvail").innerHTML=barChart(P.pts,[0,1,2].map(u=>({name:"UNIT-"+(u+1),grad:SOFT[u],vals:SA[u],stat:SS[u]})),{ymax:100,unit:"%",title:"FGD availability – standalone",id:"a",dec:2});
   $("chAvailU").innerHTML=barChart(P.pts,[0,1,2].map(u=>({name:"UNIT-"+(u+1),grad:SOFT[u],vals:WR[u],stat:ST[u]})),{ymax:100,unit:"%",title:"FGD availability – w.r.t. unit",id:"u",dec:2})}
+/* ---------- feedback (Google Form, shown inside the page) ---------- */
+const FEEDBACK_URL="https://docs.google.com/forms/d/e/1FAIpQLSfXHdrVKyzE_S6ZbOvftVaJC6A8DmGjcA2uq7v7JIhpiFux3Q/viewform?embedded=true";
+$("fbBtn").addEventListener("click",()=>{$("fbBody").innerHTML=`<iframe src="${esc(FEEDBACK_URL)}" title="Feedback form" loading="lazy"></iframe><div class="fbalt"><a href="${esc(FEEDBACK_URL.replace("?embedded=true",""))}" target="_blank" rel="noopener">Open the form in a new tab ↗</a></div>`;$("fbDlg").showModal()});
+$("fbClose").addEventListener("click",()=>$("fbDlg").close());
 /* ---------- controls ---------- */
 document.querySelectorAll("#viewSeg button").forEach(b=>b.addEventListener("click",()=>{view=b.dataset.v;if(view!=="MONTHLY")selMonth=null;render()}));
 const clampD=d=>Math.max(D.first,Math.min(D.latest,d));
