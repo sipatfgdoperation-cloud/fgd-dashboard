@@ -332,6 +332,13 @@ footer{align-items:center}
 .tag.uns{background:#6B7A90;color:#fff}
 
 .fbalt{text-align:center;padding:10px;font-size:16px}.fbalt a{color:#1565C0;font-weight:800}
+/* feedback button – larger and eye-catching */
+.fbbtn{font-size:24px!important;padding:12px 30px!important;background:linear-gradient(90deg,#E2B33C,#F6D97C)!important;color:#1B2B42!important;border:0!important;
+ box-shadow:0 6px 18px rgba(226,179,60,.45),0 0 0 3px rgba(246,217,124,.35);letter-spacing:2px!important;animation:fbglow 2.6s ease-in-out infinite}
+.fbbtn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(226,179,60,.6),0 0 0 4px rgba(246,217,124,.5)}
+@keyframes fbglow{0%,100%{box-shadow:0 6px 18px rgba(226,179,60,.45),0 0 0 3px rgba(246,217,124,.35)}50%{box-shadow:0 6px 22px rgba(226,179,60,.7),0 0 0 7px rgba(246,217,124,.18)}}
+@media (prefers-reduced-motion:reduce){.fbbtn{animation:none}}
+@media (max-width:700px){.fbbtn{font-size:18px!important;padding:10px 20px!important;width:100%;margin-top:6px}}
 </style></head><body>
 <div class="band">
   <div class="photo" id="slides"><i class="s on"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i></div>
