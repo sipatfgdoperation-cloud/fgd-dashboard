@@ -375,6 +375,34 @@ footer{align-items:center}
 @media (max-width:700px){.loader .ring{width:48px;height:48px}.loader b{font-size:22px;letter-spacing:4px}}
 
 .leg i.stB{background:repeating-linear-gradient(45deg,#B8C2D0 0 5px,#F1E8EA 5px 10px,#F2A3A6 10px 15px,#F1E8EA 15px 20px)!important;border:1.5px solid #9B5E73}
+
+/* v37: labels larger & bold, values a little smaller */
+.prow>span{font-size:clamp(26px,2.3vw,34px)!important;font-weight:900!important;color:var(--txt)!important;letter-spacing:.5px!important}
+.prow b,.prow b small{font-size:clamp(22px,1.9vw,28px)!important}
+.prow .tag{font-size:16px!important}
+@media (max-width:700px){.prow>span{font-size:22px!important}.prow b,.prow b small{font-size:19px!important}}
+.prow>span{font-size:clamp(24px,1.95vw,30px)!important;white-space:normal!important}
+.prow b,.prow b small{font-size:clamp(20px,1.6vw,26px)!important}
+.prow{flex-direction:column;align-items:stretch!important;row-gap:4px!important;padding:12px 0!important}
+.prow b{align-self:flex-end}
+@media (max-width:700px){.prow>span{font-size:21px!important}.prow b,.prow b small{font-size:18px!important}}
+/* v37b: number & unit not small, own colour shades */
+.prow>span{font-size:clamp(24px,2vw,31px)!important}
+.prow b{font-size:clamp(23px,1.85vw,29px)!important;color:color-mix(in srgb,var(--uc) 78%,#0B1530)!important}
+.prow b small{font-size:.78em!important;font-weight:800!important;color:color-mix(in srgb,var(--uc) 45%,#7A8699)!important;margin-left:6px}
+:root[data-theme="dark"] .prow b{color:color-mix(in srgb,var(--uc) 70%,#fff)!important}
+:root[data-theme="dark"] .prow b small{color:color-mix(in srgb,var(--uc) 40%,#B8C4D6)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .prow b{color:color-mix(in srgb,var(--uc) 70%,#fff)!important}:root:not([data-theme="light"]) .prow b small{color:color-mix(in srgb,var(--uc) 40%,#B8C4D6)!important}}
+@media (max-width:700px){.prow>span{font-size:21px!important}.prow b{font-size:20px!important}}
+.prow>span{font-size:clamp(24px,1.95vw,30px)!important}
+.prow b{font-size:clamp(24px,1.9vw,29px)!important}
+.prow b small{font-size:.86em!important}
+@media (max-width:700px){.prow>span{font-size:21px!important}.prow b{font-size:21px!important}}
+.prow b small{font-weight:900!important;color:color-mix(in srgb,var(--uc) 60%,#5B6678)!important}
+
+#tip .tt4 .ttn{margin-top:8px;font-size:.82em;font-weight:900;letter-spacing:1px;color:#FFB3B5}
+#tip .tt4 .ttn+div{font-weight:800}
+#tip .tt4{max-width:420px;margin-left:auto;margin-right:auto}
 </style></head><body>
 <div class="band">
   <div class="photo" id="slides"><i class="s on"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i></div>
@@ -424,7 +452,6 @@ footer{align-items:center}
   </div>
 </div>
 <div class="upbar"><div><b>SHIFT ENGINEERS</b><span id="updBy"></span></div><button class="btn up" id="openUpd" type="button">⬆ UPLOAD</button></div>
-<div class="teamstrip" aria-label="Heartfelt thanks to Team FGD"><div class="ttag">HEARTFELT THANKS TO TEAM FGD</div><div class="tflow"><div class="ttrack"><span>Shri Pushpendra Kumar Chaurasia<em>DGM</em></span><b>✦</b><span>Shri Dheer Singh Meena<em>DGM</em></span><b>✦</b><span>Shri Manas Ranjan Behera<em>DGM</em></span><b>✦</b><span>Shri Rajat Kumar Katiyar<em>Engineer</em></span><b>✦</b><span>Shri Ashish Gupta<em>Engineer</em></span><b>✦</b><span>Shri Dev Prabhakar Tiwari<em>Senior Manager</em></span><b>✦</b><span>Shri Kamlesh Prasad Shahu<em>Assistant Manager</em></span><b>✦</b><span>Shri Aman Yadav<em>Engineer</em></span><b>✦</b><span>Shri Rohit Kumar Singh<em>Engineer</em></span><b>✦</b><span>Shri Ramkishor Meena<em>Engineer</em></span><b>✦</b><span>Shri Jethwani Ravikumar Devandas<em>Engineer</em></span><b>✦</b><span>Shri Udit Narayan Verma<em>Engineer</em></span><b>✦</b><span>Shri Rajat Srivastava<em>Sr. Asst. Engineer</em></span><b>✦</b><span>Shri Rajat Sharma<em>Sr. Asst. Engineer</em></span><b>✦</b><span>Shri Vikas Kumar<em>Sr. Asst. Engineer</em></span><b>✦</b><span>Shri Harsh Verdhan Singh Dhawan<em>Sr. Asst. Engineer</em></span><b>✦</b><span aria-hidden="true" class="dup"><span>Shri Pushpendra Kumar Chaurasia<em>DGM</em></span><b>✦</b><span>Shri Dheer Singh Meena<em>DGM</em></span><b>✦</b><span>Shri Manas Ranjan Behera<em>DGM</em></span><b>✦</b><span>Shri Rajat Kumar Katiyar<em>Engineer</em></span><b>✦</b><span>Shri Ashish Gupta<em>Engineer</em></span><b>✦</b><span>Shri Dev Prabhakar Tiwari<em>Senior Manager</em></span><b>✦</b><span>Shri Kamlesh Prasad Shahu<em>Assistant Manager</em></span><b>✦</b><span>Shri Aman Yadav<em>Engineer</em></span><b>✦</b><span>Shri Rohit Kumar Singh<em>Engineer</em></span><b>✦</b><span>Shri Ramkishor Meena<em>Engineer</em></span><b>✦</b><span>Shri Jethwani Ravikumar Devandas<em>Engineer</em></span><b>✦</b><span>Shri Udit Narayan Verma<em>Engineer</em></span><b>✦</b><span>Shri Rajat Srivastava<em>Sr. Asst. Engineer</em></span><b>✦</b><span>Shri Rajat Sharma<em>Sr. Asst. Engineer</em></span><b>✦</b><span>Shri Vikas Kumar<em>Sr. Asst. Engineer</em></span><b>✦</b><span>Shri Harsh Verdhan Singh Dhawan<em>Sr. Asst. Engineer</em></span><b>✦</b></span></div></div></div>
 <footer><span>Created by <b>Mridul Kanti Baruri</b> · 109384 · Operation · NTPC Sipat</span><button class="fbbtn" id="fbBtn" type="button">✉ SHARE YOUR FEEDBACK</button></footer>
 <dialog id="defDlg" class="defdlg"><div class="dh"><span id="defTitle"></span><button class="x" id="defClose" aria-label="Close">×</button></div>
 <div class="dtools"><input id="defQ" type="search" placeholder="🔍 Search defects…" autocomplete="off"><select id="defSort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option></select></div>
@@ -585,10 +612,10 @@ function barChart(pts,series,o){
   if(series.some(s=>s.stat))g+=`<defs><pattern id="hU${o.id}" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#E3E8EF"/><rect width="5" height="12" fill="#B8C2D0"/></pattern><pattern id="hF${o.id}" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#FDE3E4"/><rect width="5" height="12" fill="#F2A3A6"/></pattern><pattern id="hB${o.id}" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="20" height="20" fill="#F1E8EA"/><rect width="5" height="20" fill="#B8C2D0"/><rect x="10" width="5" height="20" fill="#F2A3A6"/></pattern></defs>`;
   pts.forEach((p,i)=>{series.forEach((s,j)=>{const v=s.vals[i];
       if(v==null&&s.stat&&s.stat[i]){const st=s.stat[i],x=L+bw*i+(bw-gw)/2+j*sw,w=Math.max(1,sw-2),hh=H-T-B,lbl=st==="U"?"UNIT NOT IN SERVICE":st==="B"?"UNIT & FGD NOT IN SERVICE":"FGD NOT IN SERVICE";
-        g+=`<rect x="${x.toFixed(1)}" y="${T}" width="${w.toFixed(1)}" height="${hh}" rx="${Math.min(8,sw/3).toFixed(1)}" fill="url(#h${st}${o.id})" stroke="${st==="U"?"#8D99AB":st==="B"?"#9B5E73":"#E5484D"}" stroke-width="1.5" class="hit" data-tip="${esc(s.name)}|${esc(p.l1+" "+p.l2)}|${lbl}"></rect>`;
+        g+=`<rect x="${x.toFixed(1)}" y="${T}" width="${w.toFixed(1)}" height="${hh}" rx="${Math.min(8,sw/3).toFixed(1)}" fill="url(#h${st}${o.id})" stroke="${st==="U"?"#8D99AB":st==="B"?"#9B5E73":"#E5484D"}" stroke-width="1.5" class="hit" data-tip="${esc(s.name)}|${esc(p.l1+" "+p.l2)}|${lbl}${s.notes&&s.notes[i]?"|"+esc(s.notes[i]):""}"></rect>`;
         if(w>=26)g+=`<text transform="translate(${(x+w/2+8).toFixed(1)} ${(T+hh/2).toFixed(1)}) rotate(-90)" text-anchor="middle" font-size="${Math.min(22,w*.62).toFixed(0)}" font-weight="900" fill="${st==="U"?"#4F5D72":st==="B"?"#6E2C45":"#C0262B"}" pointer-events="none">${lbl}</text>`;return}
       if(v==null)return;const hh=(H-T-B)*Math.min(v,ymax)/ymax;
-      const x=L+bw*i+(bw-gw)/2+j*sw;g+=`<rect x="${x.toFixed(1)}" y="${(H-B-hh).toFixed(1)}" width="${Math.max(1,sw-2).toFixed(1)}" height="${hh.toFixed(1)}" rx="${Math.min(8,sw/3).toFixed(1)}" fill="url(#g${o.id}${j})" class="hit" data-tip="${esc(s.name)}|${esc(p.l1+" "+p.l2)}|${nf(v,o.dec==null?1:o.dec)} ${esc(o.unit||"")}${o.extra?"|"+esc(o.extra(i)):""}"></rect>`});
+      const x=L+bw*i+(bw-gw)/2+j*sw;g+=`<rect x="${x.toFixed(1)}" y="${(H-B-hh).toFixed(1)}" width="${Math.max(1,sw-2).toFixed(1)}" height="${hh.toFixed(1)}" rx="${Math.min(8,sw/3).toFixed(1)}" fill="url(#g${o.id}${j})" class="hit" data-tip="${esc(s.name)}|${esc(p.l1+" "+p.l2)}|${nf(v,o.dec==null?1:o.dec)} ${esc(o.unit||"")}${s.notes&&s.notes[i]?"|"+esc(s.notes[i]):o.extra?"|"+esc(o.extra(i)):""}"></rect>`});
     const cx=L+bw*(i+.5);
     g+=`<text x="${cx.toFixed(1)}" y="${H-B+32}" text-anchor="middle" font-size="${n>20?22:26}" font-weight="900" fill="var(--txt)">${esc(p.l1)}</text><text x="${cx.toFixed(1)}" y="${H-B+58}" text-anchor="middle" font-size="${n>20?16:19}" font-weight="800" fill="var(--sub)">${esc(p.l2)}</text>`});
   if(o.line){const s=series[0];let path="",dots="";pts.forEach((p,i)=>{const v=s.vals[i];if(v==null)return;const x=L+bw*(i+.5),y=H-B-(H-T-B)*Math.min(v,ymax)/ymax;
@@ -707,13 +734,20 @@ function render(){
   $("iList").innerHTML=D.issues.map((it,k)=>`<div class="irow hit pslice chip" data-k="${esc(it.name)}" data-big="1" data-c="${ISS_COL[k%8]}" data-tip="x" style="--ic:${ISS_COL[k%8]}"><span><i style="background:radial-gradient(circle at 35% 30%,${shade(ISS_COL[k%8],.35)},${ISS_COL[k%8]} 60%,${shade(ISS_COL[k%8],-.2)})"></i>${esc(it.name)}</span><span class="n">${it.val==null?"—":it.val}</span></div>`).join("")+`<div class="irow totchip"><span>TOTAL</span><span class="n">${D.issues.reduce((t,i)=>t+(i.val||0),0)}</span></div>`;
   $("main").hidden=false}
 let LASTP=null;
-function drawAvail(){const P=LASTP;if(!P)return;const SA=[],WR=[],ST=[],SS=[];
-  for(let u=0;u<3;u++){SA[u]=[];WR[u]=[];ST[u]=[];SS[u]=[];P.pts.forEach((p,i)=>{let f=0,r=0,n=0;if(p.a<=D.latest)for(const d of range(p.a,p.b)){const x=D.days[d];if(!x||x.fr[u]==null)continue;n++;f+=x.fr[u];r+=x.ur[u]!=null?x.ur[u]:24}
+function nisRuns(u,a,b){const L={B:"UNIT & FGD NOT IN SERVICE",U:"UNIT NOT IN SERVICE",F:"FGD NOT IN SERVICE"},runs=[];let cur=null;
+  for(const d of range(a,Math.min(b,D.latest))){const x=D.days[d];if(!x||x.fr[u]==null){cur=null;continue}
+    const r=x.ur[u]!=null?x.ur[u]:24,f=x.fr[u],st=r<=0&&f<=0?"B":r<=0?"U":f<=0?"F":null;
+    if(!st){cur=null;continue}if(cur&&cur.st===st&&cur.b===d-1)cur.b=d;else runs.push(cur={st,a:d,b:d})}
+  const dd=d=>String(Dd(d)).padStart(2,"0");
+  return["B","U","F"].map(st=>{const q=runs.filter(x=>x.st===st);if(!q.length)return"";const n=q.reduce((t,x)=>t+x.b-x.a+1,0);
+    return L[st]+" · "+n+(n===1?" day":" days")+":~"+q.map(x=>x.a===x.b?dd(x.a):dd(x.a)+"–"+dd(x.b)).join(", ")+" "+MON[M(q[0].a)].charAt(0)+MON[M(q[0].a)].slice(1).toLowerCase()}).filter(Boolean).join("~")}
+function drawAvail(){const P=LASTP;if(!P)return;const SA=[],WR=[],ST=[],SS=[],NT=[];
+  for(let u=0;u<3;u++){SA[u]=[];WR[u]=[];ST[u]=[];SS[u]=[];NT[u]=[];P.pts.forEach((p,i)=>{NT[u][i]=p.b>p.a&&p.a<=D.latest?nisRuns(u,p.a,p.b):"";let f=0,r=0,n=0;if(p.a<=D.latest)for(const d of range(p.a,p.b)){const x=D.days[d];if(!x||x.fr[u]==null)continue;n++;f+=x.fr[u];r+=x.ur[u]!=null?x.ur[u]:24}
     if(!n){SA[u][i]=WR[u][i]=ST[u][i]=SS[u][i]=null;return}
     if(f<=0){SA[u][i]=null;SS[u][i]="F"}else{SA[u][i]=Math.min(100,f/(24*n)*100);SS[u][i]=null}
     if(r<=0&&f<=0){WR[u][i]=null;ST[u][i]="B"}else if(r<=0){WR[u][i]=null;ST[u][i]="U"}else if(f<=0){WR[u][i]=null;ST[u][i]="F"}else{WR[u][i]=Math.min(100,f/r*100);ST[u][i]=null}})}
   $("chAvail").innerHTML=barChart(P.pts,[0,1,2].map(u=>({name:"UNIT-"+(u+1),grad:SOFT[u],vals:SA[u],stat:SS[u]})),{ymax:100,unit:"%",title:"FGD availability – standalone",id:"a",dec:2});
-  $("chAvailU").innerHTML=barChart(P.pts,[0,1,2].map(u=>({name:"UNIT-"+(u+1),grad:SOFT[u],vals:WR[u],stat:ST[u]})),{ymax:100,unit:"%",title:"FGD availability – w.r.t. unit",id:"u",dec:2})}
+  $("chAvailU").innerHTML=barChart(P.pts,[0,1,2].map(u=>({name:"UNIT-"+(u+1),grad:SOFT[u],vals:WR[u],stat:ST[u],notes:NT[u]})),{ymax:100,unit:"%",title:"FGD availability – w.r.t. unit",id:"u",dec:2})}
 /* ---------- feedback (Google Form, shown inside the page) ---------- */
 const FEEDBACK_URL="https://docs.google.com/forms/d/e/1FAIpQLSfXHdrVKyzE_S6ZbOvftVaJC6A8DmGjcA2uq7v7JIhpiFux3Q/viewform?embedded=true";
 $("fbBtn").addEventListener("click",()=>{$("fbBody").innerHTML=`<iframe src="${esc(FEEDBACK_URL)}" title="Feedback form" loading="lazy"></iframe><div class="fbalt"><a href="${esc(FEEDBACK_URL.replace("?embedded=true",""))}" target="_blank" rel="noopener">Open the form in a new tab ↗</a></div>`;$("fbDlg").showModal()});
@@ -825,7 +859,7 @@ $("uGo").addEventListener("click",async()=>{
 /* ---------- tap / hover tooltips ---------- */
 const tip=document.createElement("div");tip.id="tip";tip.hidden=true;document.body.appendChild(tip);let tipEl=null;
 function showTip(el,x,y){const p=(el.getAttribute("data-tip")||"").split("|");tip.classList.toggle("big",!!el.dataset.big);tip.style.setProperty("--tc",el.dataset.c||"#fff");
-  tip.innerHTML=`<div class="tt1">${p[0]||""}</div><div class="tt2">${p[1]||""}</div><div class="tt3">${p[2]||""}</div>`+(p[3]?`<div class="tt4">${p[3]}</div>`:"");
+  tip.innerHTML=`<div class="tt1">${p[0]||""}</div><div class="tt2">${p[1]||""}</div><div class="tt3">${p[2]||""}</div>`+(p[3]?`<div class="tt4">${p[3].split("~").map((t,k)=>/:$/.test(t)?`<div class="ttn">${t.slice(0,-1)}</div>`:`<div>${t}</div>`).join("")}</div>`:"");
   tip.hidden=false;const w=tip.offsetWidth,h=tip.offsetHeight;let left=x-w/2,top=y-h-18;
   if(el.dataset.big){const c=$("chIss").getBoundingClientRect(),narrow=c.width<640;
     if(narrow){left=c.left+(c.width-w)/2;top=c.bottom-14}else{const right=x>c.left+c.width/2;left=right?c.left+22:c.right-w-22;top=c.top+c.height*.30}
