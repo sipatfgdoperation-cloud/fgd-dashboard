@@ -373,6 +373,8 @@ footer{align-items:center}
 @keyframes ldspin{to{transform:rotate(360deg)}}@keyframes ldbounce{0%,80%,100%{transform:translateY(0);opacity:.35}40%{transform:translateY(-10px);opacity:1}}
 @media (prefers-reduced-motion:reduce){.loader .ring,.ldots i{animation-duration:3s}}
 @media (max-width:700px){.loader .ring{width:48px;height:48px}.loader b{font-size:22px;letter-spacing:4px}}
+
+.leg i.stB{background:repeating-linear-gradient(45deg,#B8C2D0 0 5px,#F1E8EA 5px 10px,#F2A3A6 10px 15px,#F1E8EA 15px 20px)!important;border:1.5px solid #9B5E73}
 </style></head><body>
 <div class="band">
   <div class="photo" id="slides"><i class="s on"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i></div>
@@ -409,7 +411,7 @@ footer{align-items:center}
       <div class="leg"><span><i style="background:linear-gradient(#3F86F2,#A9CBFF)"></i>UNIT-1</span><span><i style="background:linear-gradient(#F59A45,#FFD6AC)"></i>UNIT-2</span><span><i style="background:linear-gradient(#2FB37E,#A6E6C9)"></i>UNIT-3</span><span><i class="stF"></i>FGD NOT IN SERVICE</span></div>
       <div class="chart" id="chAvail"></div></div>
     <div class="card"><h3>FGD AVAILABILITY – W.R.T. UNIT</h3><p>Tap a bar to see the value</p>
-      <div class="leg"><span><i style="background:linear-gradient(#3F86F2,#A9CBFF)"></i>UNIT-1</span><span><i style="background:linear-gradient(#F59A45,#FFD6AC)"></i>UNIT-2</span><span><i style="background:linear-gradient(#2FB37E,#A6E6C9)"></i>UNIT-3</span><span><i class="stU"></i>UNIT NOT IN SERVICE</span><span><i class="stF"></i>FGD NOT IN SERVICE</span></div><div class="chart" id="chAvailU"></div></div>
+      <div class="leg"><span><i style="background:linear-gradient(#3F86F2,#A9CBFF)"></i>UNIT-1</span><span><i style="background:linear-gradient(#F59A45,#FFD6AC)"></i>UNIT-2</span><span><i style="background:linear-gradient(#2FB37E,#A6E6C9)"></i>UNIT-3</span><span><i class="stU"></i>UNIT NOT IN SERVICE</span><span><i class="stF"></i>FGD NOT IN SERVICE</span><span><i class="stB"></i>UNIT &amp; FGD NOT IN SERVICE</span></div><div class="chart" id="chAvailU"></div></div>
     <div class="card" style="border-top-color:var(--apc)"><h3>APC</h3><p id="apcSub"></p><div class="leg"><span><i style="background:linear-gradient(#8A7CF0,#D3CCFF)"></i>APC (%)</span><span><i style="background:#14A39A;height:5px;vertical-align:4px"></i>TREND LINE</span></div><div class="chart" id="chApc"></div></div>
     <h2>SYSTEM WISE ISSUES</h2>
     <div class="card issuesCard" style="border-top-color:var(--red)"><div class="chart" id="chIss"></div><div class="ilist" id="iList"></div><p class="dhint">Double-tap a department to see its defects</p></div>
@@ -580,11 +582,11 @@ function barChart(pts,series,o){
   for(let k=0;k<=4;k++){const y=T+(H-T-B)*(1-k/4);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--grid)" stroke-dasharray="${k?"6 6":""}"/><text x="${L-10}" y="${y+7}" text-anchor="end" font-size="25" font-weight="800" fill="var(--sub)">${nf(ymax*k/4,ymax<1?2:ymax<10?1:0)}</text>`}
   g+=`<text x="${L}" y="${T-14}" font-size="23" font-weight="800" fill="var(--sub)">${esc(o.unit||"")}</text>`;
   const ns=series.length,gw=bw*.78,sw=gw/ns;
-  if(series.some(s=>s.stat))g+=`<defs><pattern id="hU${o.id}" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#E3E8EF"/><rect width="5" height="12" fill="#B8C2D0"/></pattern><pattern id="hF${o.id}" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#FDE3E4"/><rect width="5" height="12" fill="#F2A3A6"/></pattern></defs>`;
+  if(series.some(s=>s.stat))g+=`<defs><pattern id="hU${o.id}" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#E3E8EF"/><rect width="5" height="12" fill="#B8C2D0"/></pattern><pattern id="hF${o.id}" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#FDE3E4"/><rect width="5" height="12" fill="#F2A3A6"/></pattern><pattern id="hB${o.id}" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="20" height="20" fill="#F1E8EA"/><rect width="5" height="20" fill="#B8C2D0"/><rect x="10" width="5" height="20" fill="#F2A3A6"/></pattern></defs>`;
   pts.forEach((p,i)=>{series.forEach((s,j)=>{const v=s.vals[i];
-      if(v==null&&s.stat&&s.stat[i]){const st=s.stat[i],x=L+bw*i+(bw-gw)/2+j*sw,w=Math.max(1,sw-2),hh=H-T-B,lbl=st==="U"?"UNIT NOT IN SERVICE":"FGD NOT IN SERVICE";
-        g+=`<rect x="${x.toFixed(1)}" y="${T}" width="${w.toFixed(1)}" height="${hh}" rx="${Math.min(8,sw/3).toFixed(1)}" fill="url(#h${st}${o.id})" stroke="${st==="U"?"#8D99AB":"#E5484D"}" stroke-width="1.5" class="hit" data-tip="${esc(s.name)}|${esc(p.l1+" "+p.l2)}|${lbl}"></rect>`;
-        if(w>=26)g+=`<text transform="translate(${(x+w/2+8).toFixed(1)} ${(T+hh/2).toFixed(1)}) rotate(-90)" text-anchor="middle" font-size="${Math.min(22,w*.62).toFixed(0)}" font-weight="900" fill="${st==="U"?"#4F5D72":"#C0262B"}" pointer-events="none">${lbl}</text>`;return}
+      if(v==null&&s.stat&&s.stat[i]){const st=s.stat[i],x=L+bw*i+(bw-gw)/2+j*sw,w=Math.max(1,sw-2),hh=H-T-B,lbl=st==="U"?"UNIT NOT IN SERVICE":st==="B"?"UNIT & FGD NOT IN SERVICE":"FGD NOT IN SERVICE";
+        g+=`<rect x="${x.toFixed(1)}" y="${T}" width="${w.toFixed(1)}" height="${hh}" rx="${Math.min(8,sw/3).toFixed(1)}" fill="url(#h${st}${o.id})" stroke="${st==="U"?"#8D99AB":st==="B"?"#9B5E73":"#E5484D"}" stroke-width="1.5" class="hit" data-tip="${esc(s.name)}|${esc(p.l1+" "+p.l2)}|${lbl}"></rect>`;
+        if(w>=26)g+=`<text transform="translate(${(x+w/2+8).toFixed(1)} ${(T+hh/2).toFixed(1)}) rotate(-90)" text-anchor="middle" font-size="${Math.min(22,w*.62).toFixed(0)}" font-weight="900" fill="${st==="U"?"#4F5D72":st==="B"?"#6E2C45":"#C0262B"}" pointer-events="none">${lbl}</text>`;return}
       if(v==null)return;const hh=(H-T-B)*Math.min(v,ymax)/ymax;
       const x=L+bw*i+(bw-gw)/2+j*sw;g+=`<rect x="${x.toFixed(1)}" y="${(H-B-hh).toFixed(1)}" width="${Math.max(1,sw-2).toFixed(1)}" height="${hh.toFixed(1)}" rx="${Math.min(8,sw/3).toFixed(1)}" fill="url(#g${o.id}${j})" class="hit" data-tip="${esc(s.name)}|${esc(p.l1+" "+p.l2)}|${nf(v,o.dec==null?1:o.dec)} ${esc(o.unit||"")}${o.extra?"|"+esc(o.extra(i)):""}"></rect>`});
     const cx=L+bw*(i+.5);
@@ -608,7 +610,7 @@ function gauge(pct,color,id,msg){
   ${ticks}<g filter="url(#gs${id})"><circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--panel)"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="${color}" fill-opacity=".14"/>
   <path class="gsect" d="${SECT(cx,cy,R,start)}" fill="url(#gf${id})"/></g>
   <circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#gl${id})" pointer-events="none"/><circle cx="${cx}" cy="${cy}" r="${R-1}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
-  ${msg?`<text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="19" font-weight="900" fill="var(--txt)">${msg.split(" ").slice(0,2).join(" ")}</text><text x="${cx}" y="${cy+20}" text-anchor="middle" font-size="19" font-weight="900" fill="var(--txt)">${msg.split(" ").slice(2).join(" ")}</text>`:""}<text ${msg?"display=\"none\"":""} x="${cx}" y="${cy+13}" text-anchor="middle" font-size="${fin.length>5?32:38}" font-weight="900" fill="var(--txt)" stroke="var(--panel)" stroke-width="6" stroke-linejoin="round" paint-order="stroke"><tspan class="gnum" data-v="${pct==null?"":p}">${reduce||pct==null?fin:"0.00"}</tspan><tspan font-size="22" dx="1">%</tspan></text></svg>`}
+  ${msg?(()=>{const L=[];msg.split(" ").forEach(w=>{const l=L[L.length-1];if(l&&(l+" "+w).length<=11)L[L.length-1]=l+" "+w;else L.push(w)});const y0=cy+7-(L.length-1)*11;return L.map((t,i)=>`<text x="${cx}" y="${y0+i*22}" text-anchor="middle" font-size="18" font-weight="900" fill="var(--txt)">${t}</text>`).join("")})():""}<text ${msg?"display=\"none\"":""} x="${cx}" y="${cy+13}" text-anchor="middle" font-size="${fin.length>5?32:38}" font-weight="900" fill="var(--txt)" stroke="var(--panel)" stroke-width="6" stroke-linejoin="round" paint-order="stroke"><tspan class="gnum" data-v="${pct==null?"":p}">${reduce||pct==null?fin:"0.00"}</tspan><tspan font-size="22" dx="1">%</tspan></text></svg>`}
 function countUp(){const els=[...document.querySelectorAll(".gnum")].filter(e=>e.dataset.v!=="");if(!els.length)return;
   const ss=els.map(e=>e.closest("svg").querySelector(".gsect"));
   const set=(i,v)=>{els[i].textContent=v.toFixed(2);if(ss[i])ss[i].setAttribute("d",SECT(100,100,87,v))};
@@ -682,7 +684,7 @@ function render(){
     const rows=[["AVG. LOAD",k.uoff?`<span class="tag uns">UNIT NOT IN SERVICE</span>`:k.load==null?"—":val(k.load,"MW")],["AVG. SOx INLET",sox(k.sin,"mg/Nm³")],["AVG. SOx OUTLET",sox(k.sout,"mg/Nm³")],
       ["SOx REMOVAL EFFICIENCY",sox(k.eff,"%",2)],["AVG. OPACITY",k.nis?`<span class="tag nis">FGD NOT IN SERVICE</span>`:k.op==null?"—":val(k.op,"mg/Nm³")]];
     uh+=`<section class="unit" style="--uc:${UC[u]}"><div class="uhead">UNIT-${u+1}<span>660 MW</span></div>
-      <div class="gtitle">FGD AVAILABILITY</div><div class="gauge2"><div class="gauge">${k.fr<=0&&k.sa!=null?gauge(null,UC[u],u+"s","FGD NOT IN SERVICE"):gauge(k.sa,UC[u],u+"s")}<div class="glabel">STANDALONE</div></div><div class="gauge">${k.uoff?gauge(null,UC[u],u+"r","UNIT NOT IN SERVICE"):k.foff?gauge(null,UC[u],u+"r","FGD NOT IN SERVICE"):gauge(k.avail,UC[u],u+"r")}<div class="glabel">W.R.T. UNIT</div></div></div>
+      <div class="gtitle">FGD AVAILABILITY</div><div class="gauge2"><div class="gauge">${k.fr<=0&&k.sa!=null?gauge(null,UC[u],u+"s","FGD NOT IN SERVICE"):gauge(k.sa,UC[u],u+"s")}<div class="glabel">STANDALONE</div></div><div class="gauge">${k.uoff&&k.fr<=0?gauge(null,UC[u],u+"r","UNIT & FGD NOT IN SERVICE"):k.uoff?gauge(null,UC[u],u+"r","UNIT NOT IN SERVICE"):k.foff?gauge(null,UC[u],u+"r","FGD NOT IN SERVICE"):gauge(k.avail,UC[u],u+"r")}<div class="glabel">W.R.T. UNIT</div></div></div>
       ${rows.map(r=>`<div class="prow"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("")}</section>`}
   $("units").innerHTML=uh;countUp();
 
@@ -709,7 +711,7 @@ function drawAvail(){const P=LASTP;if(!P)return;const SA=[],WR=[],ST=[],SS=[];
   for(let u=0;u<3;u++){SA[u]=[];WR[u]=[];ST[u]=[];SS[u]=[];P.pts.forEach((p,i)=>{let f=0,r=0,n=0;if(p.a<=D.latest)for(const d of range(p.a,p.b)){const x=D.days[d];if(!x||x.fr[u]==null)continue;n++;f+=x.fr[u];r+=x.ur[u]!=null?x.ur[u]:24}
     if(!n){SA[u][i]=WR[u][i]=ST[u][i]=SS[u][i]=null;return}
     if(f<=0){SA[u][i]=null;SS[u][i]="F"}else{SA[u][i]=Math.min(100,f/(24*n)*100);SS[u][i]=null}
-    if(r<=0){WR[u][i]=null;ST[u][i]="U"}else if(f<=0){WR[u][i]=null;ST[u][i]="F"}else{WR[u][i]=Math.min(100,f/r*100);ST[u][i]=null}})}
+    if(r<=0&&f<=0){WR[u][i]=null;ST[u][i]="B"}else if(r<=0){WR[u][i]=null;ST[u][i]="U"}else if(f<=0){WR[u][i]=null;ST[u][i]="F"}else{WR[u][i]=Math.min(100,f/r*100);ST[u][i]=null}})}
   $("chAvail").innerHTML=barChart(P.pts,[0,1,2].map(u=>({name:"UNIT-"+(u+1),grad:SOFT[u],vals:SA[u],stat:SS[u]})),{ymax:100,unit:"%",title:"FGD availability – standalone",id:"a",dec:2});
   $("chAvailU").innerHTML=barChart(P.pts,[0,1,2].map(u=>({name:"UNIT-"+(u+1),grad:SOFT[u],vals:WR[u],stat:ST[u]})),{ymax:100,unit:"%",title:"FGD availability – w.r.t. unit",id:"u",dec:2})}
 /* ---------- feedback (Google Form, shown inside the page) ---------- */
