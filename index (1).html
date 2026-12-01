@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en" class="locked"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FGD Dashboard · NTPC Sipat</title>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="preload" as="image" href="banner.jpg">
@@ -410,7 +410,80 @@ footer{align-items:center}
 .leg i.stB{background:repeating-linear-gradient(0deg,#7C3AED 0 3px,transparent 3px 8px),repeating-linear-gradient(90deg,#7C3AED 0 3px,#EDE9FE 3px 8px)!important;border:2px solid #5B21B6!important}
 #tip .tt4 .ttn{color:#FFB3B5}
 .leg i.stB{background:repeating-linear-gradient(45deg,#7C3AED 0 2.5px,transparent 2.5px 7px),repeating-linear-gradient(-45deg,#7C3AED 0 2.5px,#EDE9FE 2.5px 7px)!important}
-</style></head><body>
+</style><style>html.locked body>*:not(#lock){filter:blur(9px);pointer-events:none;user-select:none}
+html.locked body{overflow:hidden}
+#lock{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;
+ background:radial-gradient(1200px 600px at 20% 10%,rgba(63,134,242,.35),transparent 60%),radial-gradient(900px 500px at 90% 90%,rgba(47,179,126,.30),transparent 60%),rgba(11,21,48,.55)}
+#lock form{width:min(440px,100%);background:#fff;border-radius:26px;padding:30px 28px 22px;text-align:center;box-shadow:0 30px 80px rgba(11,21,48,.45);border-top:6px solid #1E5BA8;margin:auto}
+#lock form[hidden],#lock [hidden]{display:none!important}
+#lock .lg{display:flex;justify-content:center;gap:18px;align-items:center;margin-bottom:14px}
+#lock .lg img{height:58px;width:auto}
+#lock .lkT{margin:0;font-family:inherit;font-weight:900;font-size:24px;line-height:1.2;letter-spacing:1px;color:#0B1530}
+#lock .sb{margin:6px 0 20px;font-weight:800;font-size:14px;letter-spacing:1.5px;color:#2C7A9A}
+#lock .ic{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:linear-gradient(135deg,#1E5BA8,#2C9A8A);box-shadow:0 8px 22px rgba(30,91,168,.35)}
+#lock .lb{display:block;text-align:left;font-weight:900;font-size:14px;letter-spacing:1.5px;color:#475569;margin-bottom:8px}
+#lock .in{display:flex;align-items:center;border:2px solid #CBD5E1;border-radius:14px;padding:0 6px 0 16px;background:#F8FAFC}
+#lock .in:focus-within{border-color:#1E5BA8}
+#lock .in.err{border-color:#EF4444;background:#FEF2F2;animation:lkshk .35s}
+#lock .in.ok{border-color:#22C55E;background:#F0FDF4}
+#lock .in input{flex:1;border:0;background:none;font-family:inherit;font-weight:800;font-size:20px;line-height:1;letter-spacing:2px;padding:14px 0;outline:none;color:#0B1530;min-width:0}
+#lock .eye{border:0;background:none;padding:8px;cursor:pointer;color:#64748B}
+#lock .em{color:#DC2626;font-weight:800;font-size:14px;text-align:left;margin-top:8px;min-height:18px}
+#lock .rm{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:#334155;margin:10px 0 16px;text-align:left;cursor:pointer}
+#lock .rm input{width:20px;height:20px;accent-color:#1E5BA8;flex:none}
+#lock .go{width:100%;border:0;border-radius:14px;padding:15px;font-family:inherit;font-weight:900;font-size:19px;line-height:1;letter-spacing:2px;color:#fff;cursor:pointer;background:linear-gradient(135deg,#1E5BA8,#2C9A8A);box-shadow:0 8px 22px rgba(30,91,168,.35)}
+#lock .go:disabled{opacity:.7;cursor:wait}
+#lock .ft{margin-top:16px;font-size:12.5px;font-weight:700;color:#94A3B8}
+#lock .adm{display:inline-flex;align-items:center;gap:5px;margin-top:10px;padding:4px 10px;border-radius:999px;border:1px solid #E2E8F0;background:transparent;color:#94A3B8;font-family:inherit;font-weight:900;font-size:10.5px;line-height:1;letter-spacing:1px;cursor:pointer}
+#lock .adm:hover{color:#B45309;border-color:#FCD34D}
+#lock .af{border-top-color:#B45309}
+#lock .af .ic{background:linear-gradient(135deg,#B45309,#F59E0B);box-shadow:0 8px 22px rgba(180,83,9,.3)}
+#lock .af .sb{color:#B45309}
+#lock .af .go{margin-top:16px;background:linear-gradient(135deg,#B45309,#F59E0B);box-shadow:0 8px 22px rgba(180,83,9,.3)}
+#lock .af .lb{margin-top:12px}
+#lock .af .sep{height:1px;background:#E2E8F0;margin:16px 0 0}
+#lock .af .nt{font-size:12.5px;font-weight:700;color:#64748B;text-align:left;line-height:1.45;background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:9px 12px;margin-bottom:4px}
+#lock .hint{font-size:13px;font-weight:800;margin-top:6px;text-align:left;min-height:16px}
+#lock .bk{display:block;margin:12px auto 0;border:0;background:none;color:#1E5BA8;font-family:inherit;font-weight:900;font-size:14px;line-height:1;letter-spacing:1px;cursor:pointer}
+@keyframes lkshk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.upbar.upOnly{justify-content:flex-end}
+
+#lock{font-size:16px}
+#lock form{width:min(480px,100%);padding:32px 30px 24px;box-sizing:border-box}
+#lock .lkT{margin:0!important;font-size:30px!important;font-weight:900!important;line-height:1.2!important;letter-spacing:1px!important;color:#0B1530!important;white-space:normal!important;background:none!important;-webkit-text-fill-color:#0B1530;filter:none!important}
+#lock .lg img{height:64px}
+#lock .sb{font-size:15px}
+#lock .lb{font-size:15px}
+#lock .in input{font-size:22px}
+#lock .rm{font-size:16px}
+#lock .go{font-size:20px;padding:16px}
+#lock .em{font-size:15px}
+#lock .ft{font-size:13.5px}
+#lock .bk{font-size:15px}
+#lock .hint{font-size:14px}
+@media (max-width:420px){#lock form{padding:26px 20px 20px}#lock .lkT{font-size:25px!important}#lock .go{font-size:18px}}
+
+#lock .bye{margin:4px 0 14px;padding:9px 12px;border-radius:10px;background:#EFF6FF;border:1px solid #BFDBFE;color:#1E40AF;font-weight:800;font-size:14px}
+#lock #lkUser .go{margin-top:6px}
+.btn.lgout{margin-left:10px;color:#B91C1C!important;border-color:#FCA5A5!important}
+#idleBar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9998;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;
+ background:#0B1530;color:#fff;padding:12px 16px;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.35);font-weight:800;font-size:15px;max-width:calc(100% - 32px)}
+#idleBar button{border:0;border-radius:10px;padding:9px 14px;background:#22C55E;color:#fff;font-weight:900;font-size:14px;letter-spacing:1px;cursor:pointer}
+</style></head><body><div id="lock"><form id="lkUser" autocomplete="off"><div class="lg"><img alt="NTPC"><img alt="FGD SIPAT"></div>
+<div class="lkT">FGD STAGE-I DASHBOARD</div><div class="sb">NTPC SIPAT · AUTHORISED USERS ONLY</div>
+<div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2.5" fill="rgba(255,255,255,.15)"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/><circle cx="12" cy="16" r="1.4" fill="#fff"/></svg></div>
+<label class="lb" for="lkIn">ENTER PASS KEY</label><div class="in"><input id="lkIn" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="eye" aria-label="Show"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+<div class="em" role="alert"></div>
+<div class="bye" id="lkBye" hidden></div>
+<button type="submit" class="go">🔓 UNLOCK DASHBOARD</button>
+<div class="ft">Don't have the pass key? Contact FGD Operation, Stage-I</div>
+<button type="button" class="adm"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg>ADMIN LOGIN</button></form>
+<form id="lkAdm" class="af" autocomplete="off" hidden><div class="lg"><img alt="NTPC"><img alt="FGD SIPAT"></div>
+<div class="lkT">ADMIN LOGIN</div><div class="sb">CHANGE THE DASHBOARD PASS KEY</div>
+<div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z" fill="rgba(255,255,255,.15)"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></div>
+<label class="lb" for="akCur">CURRENT PASS KEY</label><div class="in"><input id="akCur" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="eye" aria-label="Show"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><label class="lb" for="akPw">ADMIN PASSWORD</label><div class="in"><input id="akPw" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="eye" aria-label="Show"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><div class="sep"></div><label class="lb" for="akNew">NEW PASS KEY</label><div class="in"><input id="akNew" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="eye" aria-label="Show"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><label class="lb" for="akNew2">CONFIRM NEW PASS KEY</label><div class="in"><input id="akNew2" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="eye" aria-label="Show"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><div class="hint" id="akHint"></div><div class="em" role="alert"></div>
+<button type="submit" class="go">🔑 SAVE NEW PASS KEY</button>
+<button type="button" class="bk">← BACK TO PASS KEY LOGIN</button></form></div>
 <div class="band">
   <div class="photo" id="slides"><i class="s on"></i><i class="s"></i><i class="s"></i><i class="s"></i><i class="s"></i></div>
   <header>
@@ -424,7 +497,7 @@ footer{align-items:center}
   </header>
   <div class="topline">
     <span class="pill">UPDATED · <b id="upto">DATA UP TO —</b></span>
-    <button class="btn mode" id="modeBtn" type="button">☾ DARK</button>
+    <button class="btn mode" id="modeBtn" type="button">☾ DARK</button><button class="btn mode lgout" id="logoutBtn" type="button">⏻ LOGOUT</button>
   </div>
 </div>
 <div class="wrap">
@@ -458,7 +531,7 @@ footer{align-items:center}
     </ul></div>
   </div>
 </div>
-<div class="upbar"><div><b>SHIFT ENGINEERS</b><span id="updBy"></span></div><button class="btn up" id="openUpd" type="button">⬆ UPLOAD</button></div>
+<div class="upbar upOnly"><button class="btn up" id="openUpd" type="button">⬆ UPLOAD</button></div>
 <footer><span>Created by <b>Mridul Kanti Baruri</b> · 109384 · Operation · NTPC Sipat</span><button class="fbbtn" id="fbBtn" type="button">✉ SHARE YOUR FEEDBACK</button></footer>
 <dialog id="defDlg" class="defdlg"><div class="dh"><span id="defTitle"></span><button class="x" id="defClose" aria-label="Close">×</button></div>
 <div class="dtools"><input id="defQ" type="search" placeholder="🔍 Search defects…" autocomplete="off"><select id="defSort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option></select></div>
@@ -483,7 +556,7 @@ footer{align-items:center}
 "use strict";
 const DATA_FILE="data/dashboard-data.xlsx", KEYS_FILE="access-keys.json";
 /* Live data source: the published Google Sheet (File → Share → Publish to the web → .xlsx). Leave "" to use only uploads. */
-const GSHEET="https://docs.google.com/spreadsheets/d/e/2PACX-1vTTd8Wky2h1izlwJ_eE5UohRB7CKGVTRtiDZozc4XwDwwpFSyS5XbmpRWczf4ceaRwUMVP6T6IyrP7i/pub?output=xlsx";
+let GSHEET="";const GSHEET_ENC={"s": "6hWic2EYKExQWkUGbJ4rHQ==", "iv": "s2Xtb2VE/MEtbnMR", "c": "iwhbJhdGc760AlFS7VCduhJmU/XJoNNAXOrEkxpkmVJw0wUZlIOuj/4X+6Mlp4edjCxUoxJ/Vyk+l8vhShrSE78hMrKi3vrzhD92W5RgqmiQUdkJOTIKuBIeVhpBS2AfRl932SISvfVT9XJu8UGYb1Yph5Wd4Uvmhf+B0t4g6uPorTmo2jhQgZ92i1fMNlmGurZ9Ey+WE/tJcWb/Wqik"};
 let SOURCE="";
 const $=id=>document.getElementById(id);
 const DAY=86400000, MON=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
@@ -818,7 +891,7 @@ const fStamp=s=>{const d=new Date(s);return d.toLocaleString("en-IN",{timeZone:"
 async function history(){
   try{const r=await fetch(API+"/commits?path="+encodeURIComponent(DATA_FILE)+"&per_page=1",{cache:"no-store"});
     if(!r.ok)return;const c0=(await r.json())[0];if(!c0)return;const a=c0.commit.author||{};
-    $("updBy").textContent="Last upload: "+(a.name||"—")+" · "+fStamp(a.date);
+    ($("updBy")||{}).textContent="Last upload: "+(a.name||"—")+" · "+fStamp(a.date);
   }catch(e){}}
 /* ---------- password-protected upload ---------- */
 const b64=buf=>{const u=new Uint8Array(buf);let s="";for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
@@ -890,7 +963,69 @@ document.addEventListener("click",e=>{const el=e.target.closest&&e.target.closes
   if(el){const r=el.getBoundingClientRect();showTip(el,r.left+r.width/2,r.top)}else hideTip()});
 addEventListener("scroll",()=>{if(tipEl&&!tip.hidden){const r=tipEl.getBoundingClientRect();showTip(tipEl,r.left+r.width/2,r.top)}},{passive:true});
 window.__fgd={parseWorkbook,get D(){return D},set D(v){D=v},render,setView(v){view=v},setDate(d){selDate=d},setMonth(m){selMonth=m},period,unitKpi,common,fromIso,openKey};
-if(!window.__FGD_TEST__){load();history()}
+/* ---------- pass-key lock + admin ---------- */
+const LOCK_FILE="lock.json";
+function logout(reason){try{sessionStorage.removeItem("fgdPassKey");localStorage.removeItem("fgdPassKey")}catch(_){}
+ try{if(reason)sessionStorage.setItem("fgdBye",reason)}catch(_){}location.reload()}
+function startIdle(){const IDLE=5*60*1000,WARN=30*1000;let last=Date.now(),bar=null;
+ const touch=()=>{last=Date.now();try{const r=JSON.parse(sessionStorage.getItem("fgdPassKey")||"null");if(r){r.last=last;sessionStorage.setItem("fgdPassKey",JSON.stringify(r))}}catch(_){}if(bar){bar.remove();bar=null}};
+ let t0=0;["pointerdown","keydown","scroll","touchstart","wheel","mousemove"].forEach(ev=>addEventListener(ev,()=>{const n=Date.now();if(n-t0>2000){t0=n;touch()}},{passive:true}));
+ const lb=document.getElementById("logoutBtn");if(lb)lb.onclick=()=>logout("You have logged out.");
+ setInterval(()=>{const left=IDLE-(Date.now()-last);
+  if(left<=0)return logout("Logged out after 5 minutes without use.");
+  if(left<=WARN){if(!bar){bar=document.createElement("div");bar.id="idleBar";bar.innerHTML='<span></span><button type="button">STAY LOGGED IN</button>';bar.querySelector("button").onclick=touch;document.body.appendChild(bar)}
+   bar.querySelector("span").textContent="⏻ No activity – logging out in "+Math.ceil(left/1000)+" s"}},1000)}
+async function gate(){const C=window.crypto&&crypto.subtle,te=new TextEncoder(),td=new TextDecoder();
+ const LS="fgdPassKey",IDLE=5*60*1000;try{localStorage.removeItem(LS)}catch(_){}let E=GSHEET_ENC;
+ if(!C){alert("Please open the dashboard in an up-to-date browser (Chrome, Edge, Safari).");return new Promise(()=>{})}
+ try{const r=await fetch(LOCK_FILE+"?t="+Date.now(),{cache:"no-store"});if(r.ok){const j=await r.json();if(j&&j.s&&j.iv&&j.c)E=j}}catch(e){}
+ const kdf=async(pw,salt,iter,ext)=>{const bk=await C.importKey("raw",te.encode(pw),"PBKDF2",false,["deriveKey"]);return C.deriveKey({name:"PBKDF2",salt,iterations:iter,hash:"SHA-256"},bk,{name:"AES-GCM",length:256},!!ext,["encrypt","decrypt"])};
+ const dec=async(k,iv,c)=>td.decode(await C.decrypt({name:"AES-GCM",iv},k,c));
+ const decLock=k=>dec(k,unb64(E.iv),unb64(E.c));
+ const remember=async k=>{try{sessionStorage.setItem(LS,JSON.stringify({k:b64(await C.exportKey("raw",k)),last:Date.now()}))}catch(_){}};
+ const L=document.getElementById("lock");
+ const unlock=()=>{document.documentElement.classList.remove("locked");if(L)L.remove();startIdle()};
+ try{const r=JSON.parse(sessionStorage.getItem(LS)||"null");if(r&&Date.now()-r.last<IDLE){const k=await C.importKey("raw",unb64(r.k),"AES-GCM",false,["decrypt"]);GSHEET=await decLock(k);unlock();return}}catch(e){try{sessionStorage.removeItem(LS)}catch(_){}}
+ {const H=[...document.querySelectorAll("img[src^='data:']")].filter(x=>!L.contains(x)).slice(0,2);L.querySelectorAll(".lg img").forEach((x,n)=>{if(H[n%2])x.src=H[n%2].src})}
+ try{const m=sessionStorage.getItem("fgdBye");if(m){const y=L.querySelector("#lkBye");y.textContent="ℹ "+m;y.hidden=false;sessionStorage.removeItem("fgdBye")}}catch(_){}
+ L.querySelectorAll(".eye").forEach(b=>b.onclick=()=>{const i=b.parentElement.querySelector("input");i.type=i.type==="password"?"text":"password";i.focus()});
+ const gh=tok=>({"Authorization":"Bearer "+tok,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"});
+ async function ghPut(tok,path,text,message){const who={name:"FGD Dashboard Admin",email:"fgd-admin@users.noreply.github.com"};
+  for(let t=0;t<2;t++){let sha;const g=await fetch(API+"/contents/"+path+"?t="+Date.now(),{headers:gh(tok),cache:"no-store"});
+   if(g.status===200)sha=(await g.json()).sha;else if(g.status===401)throw new Error("The GitHub token is wrong or has expired.");else if(g.status!==404)throw new Error("GitHub refused access (error "+g.status+").");
+   const body={message,content:b64(te.encode(text)),author:who,committer:who};if(sha)body.sha=sha;
+   const p=await fetch(API+"/contents/"+path,{method:"PUT",headers:Object.assign({"Content-Type":"application/json"},gh(tok)),body:JSON.stringify(body)});
+   if(p.ok)return;if(p.status===409&&t===0)continue;if(p.status===401||p.status===403||p.status===404)throw new Error("This GitHub token cannot save to the website (error "+p.status+"). It needs Contents: Read and write.");throw new Error("GitHub could not save the file (error "+p.status+").")}}
+ return new Promise(res=>{
+  const fU=L.querySelector("#lkUser"),fA=L.querySelector("#lkAdm"),i=L.querySelector("#lkIn"),em=fU.querySelector(".em"),bx=fU.querySelector(".in"),go=fU.querySelector(".go");
+  setTimeout(()=>i.focus(),50);
+  fU.onsubmit=async ev=>{ev.preventDefault();if(!i.value)return;go.disabled=true;go.textContent="CHECKING…";em.textContent="";bx.classList.remove("err");
+   try{const k=await kdf(i.value,unb64(E.s),250000,true);GSHEET=await decLock(k);await remember(k);unlock();res()}
+   catch(e){void bx.offsetWidth;bx.classList.add("err");em.textContent="✖ Wrong pass key. Please try again.";i.select();go.disabled=false;go.textContent="🔓 UNLOCK DASHBOARD"}};
+  /* admin */
+  const am=fA.querySelector(".em"),ag=fA.querySelector(".go"),v=id=>fA.querySelector("#"+id).value;
+  const say=(t,ok)=>{am.textContent=t;am.style.color=ok?"#15803D":"#DC2626"};
+  L.querySelector(".adm").onclick=()=>{fU.hidden=true;fA.hidden=false;say("");fA.querySelector("#akCur").focus()};
+  fA.querySelector(".bk").onclick=()=>{fA.hidden=true;fU.hidden=false;i.focus()};
+  const chk=()=>{const a=v("akNew"),b=v("akNew2"),h=fA.querySelector("#akHint");if(!a&&!b){h.textContent="";return}
+   const ok=a.length>=8&&a===b;h.textContent=a.length<8?"At least 8 characters":a!==b?"Keys do not match yet":"✓ Keys match · "+a.length+" characters";h.style.color=ok?"#15803D":"#B45309";
+   fA.querySelectorAll("#akNew,#akNew2").forEach(x=>x.parentElement.classList.toggle("ok",ok))};
+  fA.querySelectorAll("#akNew,#akNew2").forEach(x=>x.oninput=()=>{say("");chk()});fA.querySelectorAll("#akCur,#akPw").forEach(x=>x.oninput=()=>say(""));
+  fA.onsubmit=async ev=>{ev.preventDefault();say("");
+   const cur=v("akCur"),pw=v("akPw"),a=v("akNew"),b=v("akNew2");
+   if(!cur||!pw||!a)return say("Fill in all the boxes.");if(a.length<8)return say("New pass key: at least 8 characters.");if(a!==b)return say("The two new pass keys do not match.");if(a===cur)return say("The new pass key is the same as the current one.");
+   ag.disabled=true;ag.textContent="CHECKING…";
+   try{let sheet;try{sheet=await decLock(await kdf(cur,unb64(E.s),250000))}catch(e){throw new Error("✖ The current pass key is wrong.")}
+    let tok;try{tok=(await tokenFor(pw)).trim()}catch(e){throw new Error(/set up/.test(e.message||"")?e.message:"✖ Wrong admin password.")}
+    ag.textContent="SAVING…";
+    const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await kdf(a,salt,250000,true);
+    const c=await C.encrypt({name:"AES-GCM",iv},k,te.encode(sheet));
+    await ghPut(tok,LOCK_FILE,JSON.stringify({s:b64(salt),iv:b64(iv),c:b64(c)}),"Dashboard pass key changed");
+    await remember(k);GSHEET=sheet;
+    say("✓ Pass key changed. It works for everyone in about 1 minute.",true);ag.textContent="✓ DONE";
+    setTimeout(()=>{unlock();res()},1600)}
+   catch(e){say(e.message||"Could not reach GitHub. Check the internet connection.");ag.disabled=false;ag.textContent="🔑 SAVE NEW PASS KEY"}}})}
+if(!window.__FGD_TEST__){gate().then(()=>load())}
 /* background pictures load after the dashboard, so the first view stays fast */
 addEventListener("load",()=>setTimeout(()=>{const s=[...document.querySelectorAll("#slides .s")];
   s.forEach((el,k)=>{if(k)el.style.backgroundImage="url(banner"+(k+1)+".jpg)"});
