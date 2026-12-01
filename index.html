@@ -708,7 +708,7 @@ function parseWorkbook(wb){
 const hrs=x=>(Math.round(x*100)/100).toString()+" Hrs";
 function fgdOut(u,d){const r=D.days[d];return!!(r&&r.fr[u]!=null&&r.fr[u]<24)}
 function reasonFor(u,d){const R=D.reasons||{};let x=d;for(let k=0;k<1000;k++){const t=(R[x]||[])[u];if(t)return t;if(!fgdOut(u,x-1))return"";x--}return""}
-function eqWhy(){const w=[...document.querySelectorAll("#units .why.dly")];w.forEach(x=>x.style.height="");if(innerWidth<=700||w.length<2)return;const h=Math.max(...w.map(x=>x.offsetHeight));w.forEach(x=>x.style.height=h+"px")}
+function eqWhy(){const run=()=>{const w=[...document.querySelectorAll("#units .why.dly")];w.forEach(x=>x.style.minHeight="");if(innerWidth<=700||w.length<2)return;const h=Math.max(...w.map(x=>x.offsetHeight));if(h>40)w.forEach(x=>x.style.minHeight=h+"px")};requestAnimationFrame(run);setTimeout(run,400);setTimeout(run,1500)}
 addEventListener("resize",()=>{clearTimeout(window.__eqT);window.__eqT=setTimeout(eqWhy,150)});
 function whyBox(u,a,b,daily){
   const list=[];for(let d=a;d<=b;d++){const r=D.days[d];if(!r||r.fr[u]==null)continue;
