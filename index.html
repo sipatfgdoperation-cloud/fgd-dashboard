@@ -410,6 +410,33 @@ footer{align-items:center}
 .leg i.stB{background:repeating-linear-gradient(0deg,#7C3AED 0 3px,transparent 3px 8px),repeating-linear-gradient(90deg,#7C3AED 0 3px,#EDE9FE 3px 8px)!important;border:2px solid #5B21B6!important}
 #tip .tt4 .ttn{color:#FFB3B5}
 .leg i.stB{background:repeating-linear-gradient(45deg,#7C3AED 0 2.5px,transparent 2.5px 7px),repeating-linear-gradient(-45deg,#7C3AED 0 2.5px,#EDE9FE 2.5px 7px)!important}
+</style><style>
+.why{margin:14px 2px 6px;border-radius:14px;padding:11px 14px;border:1.5px solid;text-align:left}
+.why .wh{font-size:17px;letter-spacing:.6px;font-weight:900;display:flex;justify-content:space-between;gap:6px 10px;flex-wrap:wrap}
+.why .wr{font-size:16.5px;margin-top:6px;color:var(--txt);font-weight:700;line-height:1.38}.why .wr b{font-weight:900}
+.why .na{color:#94A3B8;font-style:italic;font-weight:700}
+.why.bad{background:rgba(239,68,68,.08);border-color:rgba(239,68,68,.45)}.why.bad .wh{color:#DC2626}
+.why.bad.uoff .wh{color:#7C3AED}
+.why.part{background:rgba(249,115,22,.08);border-color:rgba(249,115,22,.5)}.why.part .wh{color:#EA580C}
+.why.ok{background:rgba(34,197,94,.08);border-color:rgba(34,197,94,.45);padding:8px 14px}.why.ok .wh{color:#16A34A;font-size:15px}
+.why .g{color:#16A34A!important}
+.why .wl{max-height:340px;overflow:auto;margin-top:10px;display:flex;flex-direction:column;gap:8px;padding-right:4px}
+.why .wi{background:var(--panel);border-radius:10px;padding:8px 10px;border-left:5px solid #EF4444}
+.why .wi.p{border-left-color:#F97316}.why .wi.u{border-left-color:#7C3AED}
+.why .wi .wd{display:flex;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;font-weight:900;font-size:15px;color:var(--txt)}
+.why.part .dws{color:#EA580C}.why.uoff .dws{color:#7C3AED}.why .ws{font-size:12.5px;font-weight:900;letter-spacing:.8px;margin-top:2px;color:#DC2626}.why .wi.u .ws{color:#7C3AED}.why .wi.p .ws{color:#EA580C}
+.why .wt{font-size:14.5px;font-weight:700;color:var(--txt);opacity:.9;margin-top:4px;line-height:1.35}
+.wch{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.wch span{font-size:12.5px;font-weight:800;letter-spacing:.5px;padding:3px 9px;border-radius:999px}
+.wch b{font-weight:900}.wch .cu{background:rgba(59,130,246,.15);color:#2563EB}.wch .cf{background:rgba(34,197,94,.15);color:#16A34A}
+@media (max-width:700px){.why .wh{font-size:15px}.why .wr{font-size:15px}}
+.why .wh{font-size:21px!important;font-weight:900!important}
+.why .ws{font-size:15.5px!important;font-weight:900!important}
+.why .wr{font-size:19px!important;font-weight:800!important}.why .wr b{font-weight:900}
+.why .wi .wd{font-size:18px!important}
+.why .wt{font-size:17.5px!important;font-weight:800!important;opacity:1!important}
+.wch span{font-size:14.5px!important;font-weight:900!important;padding:4px 11px!important}
+.why.ok .wh{font-size:18px!important}
+@media (max-width:700px){.why .wh{font-size:19px!important}.why .wr{font-size:17px!important}.why .wi .wd{font-size:16.5px!important}.why .wt{font-size:16px!important}.wch span{font-size:13.5px!important}}
 </style><style>html.locked body>*:not(#lock){filter:blur(9px);pointer-events:none;user-select:none}
 html.locked body{overflow:hidden}
 #lock{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;
@@ -465,7 +492,15 @@ html.locked body{overflow:hidden}
 
 #lock .bye{margin:4px 0 14px;padding:9px 12px;border-radius:10px;background:#EFF6FF;border:1px solid #BFDBFE;color:#1E40AF;font-weight:800;font-size:14px}
 #lock #lkUser .go{margin-top:6px}
-.btn.lgout{margin-left:10px;color:#B91C1C!important;border-color:#FCA5A5!important}
+.lgout{display:inline-flex;align-items:center;gap:10px;margin-left:10px;padding:7px 20px 7px 7px;border:0;border-radius:999px;cursor:pointer;
+ font-family:inherit;font-weight:900;font-size:20px!important;letter-spacing:1.5px;color:#fff;background:linear-gradient(135deg,#E11D48,#F97316);
+ box-shadow:0 6px 18px rgba(225,29,72,.35),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s,box-shadow .15s}
+.lgout .lgi{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+.lgout:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(225,29,72,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.lgout:hover .lgi svg{animation:lgspin .5s ease}
+.lgout:active{transform:translateY(0) scale(.97)}
+@keyframes lgspin{50%{transform:rotate(-25deg)}}
+@media (max-width:700px){.lgout{font-size:15px;padding:6px 16px 6px 6px}.lgout .lgi{width:30px;height:30px}}
 #idleBar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9998;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;
  background:#0B1530;color:#fff;padding:12px 16px;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.35);font-weight:800;font-size:15px;max-width:calc(100% - 32px)}
 #idleBar button{border:0;border-radius:10px;padding:9px 14px;background:#22C55E;color:#fff;font-weight:900;font-size:14px;letter-spacing:1px;cursor:pointer}
@@ -497,7 +532,7 @@ html.locked body{overflow:hidden}
   </header>
   <div class="topline">
     <span class="pill">UPDATED · <b id="upto">DATA UP TO —</b></span>
-    <button class="btn mode" id="modeBtn" type="button">☾ DARK</button><button class="btn mode lgout" id="logoutBtn" type="button">⏻ LOGOUT</button>
+    <button class="btn mode" id="modeBtn" type="button">☾ DARK</button><button class="lgout" id="logoutBtn" type="button"><span class="lgi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 7.2a8 8 0 1 0 11.4 0"/></svg></span>LOGOUT</button>
   </div>
 </div>
 <div class="wrap">
@@ -648,7 +683,34 @@ function parseWorkbook(wb){
     const key=n=>String(n).toUpperCase().replace(/\s+/g,"");
     issues=names.map(n=>({name:n,val:cnt[key(n)]||0}));
     Object.keys(cnt).forEach(k=>{if(!names.some(n=>key(n)===k))issues.push({name:k,val:cnt[k]})})}
-  return{days,trucks,issues,defects,first:first_,latest,miss,hasCW:C.cw!=null}}
+  const reasons={};
+  {const rr=sheetRows(wb,"FGD NOT AVAILABLE REASON")||sheetRows(wb,"FGD NOT AVAILABLE REASONS")||[];
+   let hi=-1;for(let i=0;i<Math.min(8,rr.length);i++){if((rr[i]||[]).some(v=>/^DATE/.test(NORM(v)))){hi=i;break}}
+   if(hi>=0){const h=(rr[hi]||[]).map(NORM);const dc=h.findIndex(x=>/^DATE/.test(x));
+    const rc=[1,2,3].map(n=>{let i=h.findIndex(x=>new RegExp("UNIT ?-?"+n+"\\b.*REASON|REASON.*UNIT ?-?"+n+"\\b").test(x));if(i>=0)return i;
+      i=h.findIndex(x=>new RegExp("^UNIT ?-?"+n+"$").test(x));if(i>=0){for(let j=i+1;j<Math.min(h.length,i+3);j++)if(/REASON/.test(h[j]))return j}return -1});
+    for(let i=hi+1;i<rr.length;i++){const r=rr[i]||[];const d=toDay(r[dc]);if(d==null)continue;
+      const t=rc.map(c=>c<0||r[c]==null?"":String(r[c]).replace(/\s+/g," ").trim());if(t.some(Boolean))reasons[d]=t}}}
+  return{days,trucks,issues,defects,first:first_,latest,miss,hasCW:C.cw!=null,reasons}}
+/* ---------- FGD not-available reasons ---------- */
+const hrs=x=>(Math.round(x*100)/100).toString()+" Hrs";
+function fgdOut(u,d){const r=D.days[d];return!!(r&&r.fr[u]!=null&&r.fr[u]<24)}
+function reasonFor(u,d){const R=D.reasons||{};let x=d;for(let k=0;k<1000;k++){const t=(R[x]||[])[u];if(t)return t;if(!fgdOut(u,x-1))return"";x--}return""}
+function whyBox(u,a,b,daily){
+  const list=[];for(let d=a;d<=b;d++){const r=D.days[d];if(!r||r.fr[u]==null)continue;
+    if(r.fr[u]<24){const ur=r.ur[u]!=null?r.ur[u]:24;list.push({d,f:r.fr[u],ur,off:ur<=0&&r.fr[u]<=0,why:reasonFor(u,d)})}}
+  const chips=(ur,f)=>`<div class="wch"><span class="cu">UNIT RUN <b>${hrs(ur)}</b></span><span class="cf">FGD RUN <b>${hrs(f)}</b></span></div>`;
+  const rs=t=>t?esc(t):`<span class="na">Reason not entered</span>`;
+  const lab=(off,full)=>off?"UNIT &amp; FGD NOT IN SERVICE":full?"FGD NOT IN SERVICE":"FGD OUT PART OF DAY";
+  if(daily){const r=D.days[a];if(!r||r.fr[u]==null)return"";
+    if(!list.length)return `<div class="why ok"><div class="wh"><span>✓ FGD IN SERVICE FULL DAY</span><span>24 Hrs OUT OF 24 Hrs</span></div></div>`;
+    const x=list[0];return `<div class="why ${x.f<=0?"bad":"part"}${x.off?" uoff":""}"><div class="wh"><span class="g">${hrs(x.f)} OUT OF 24 Hrs</span></div><div class="ws dws">${lab(x.off,x.f<=0)}</div>${chips(x.ur,x.f)}<div class="wr"><b>Reason:</b> ${rs(x.why)}</div></div>`}
+  if(!list.length)return `<div class="why ok"><div class="wh"><span>✓ NO FGD OUTAGE IN THIS PERIOD</span></div></div>`;
+  const g=[];list.forEach(x=>{const l=g[g.length-1];if(l&&l.b===x.d-1&&l.why===x.why&&l.off===x.off){l.b=x.d;l.n++;l.f+=x.f;l.ur+=x.ur;l.full=l.full||x.f<=0}else g.push({a:x.d,b:x.d,n:1,f:x.f,ur:x.ur,why:x.why,off:x.off,full:x.f<=0})});
+  const dr=q=>q.a===q.b?fDs(q.a):(M(q.a)===M(q.b)?String(Dd(q.a)).padStart(2,"0")+"–"+fDs(q.b):fDs(q.a)+" – "+fDs(q.b));
+  const tf=list.reduce((t,x)=>t+x.f,0),tu=list.reduce((t,x)=>t+x.ur,0);
+  return `<div class="why bad"><div class="wh"><span class="g">${hrs(tf)} OUT OF ${hrs(24*list.length)}</span></div>${chips(tu,tf)}
+   <div class="wl">${g.slice().reverse().map(q=>`<div class="wi ${q.off?"u":q.full?"":"p"}"><div class="wd"><span>${dr(q)}</span><span class="g">${hrs(q.f)} OUT OF ${hrs(24*q.n)}</span></div><div class="ws">${lab(q.off,q.full)}</div>${chips(q.ur,q.f)}<div class="wt">${rs(q.why)}</div></div>`).join("")}</div></div>`}
 /* ---------- calculations ---------- */
 let D=null;
 function* range(a,b){for(let d=a;d<=b;d++)yield d}
@@ -792,7 +854,7 @@ function render(){
       ["SOx REMOVAL EFFICIENCY",sox(k.eff,"%",2)],["AVG. OPACITY",k.nis?`<span class="tag nis">FGD NOT IN SERVICE</span>`:k.op==null?"—":val(k.op,"mg/Nm³")]];
     uh+=`<section class="unit" style="--uc:${UC[u]}"><div class="uhead">UNIT-${u+1}<span>660 MW</span></div>
       <div class="gtitle">FGD AVAILABILITY</div><div class="gauge2"><div class="gauge">${k.fr<=0&&k.sa!=null?gauge(null,UC[u],u+"s","FGD NOT IN SERVICE"):gauge(k.sa,UC[u],u+"s")}<div class="glabel">STANDALONE</div></div><div class="gauge">${k.uoff&&k.fr<=0?gauge(null,UC[u],u+"r","UNIT & FGD NOT IN SERVICE"):k.uoff?gauge(null,UC[u],u+"r","UNIT NOT IN SERVICE"):k.foff?gauge(null,UC[u],u+"r","FGD NOT IN SERVICE"):gauge(k.avail,UC[u],u+"r")}<div class="glabel">W.R.T. UNIT</div></div></div>
-      ${rows.map(r=>`<div class="prow"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("")}</section>`}
+      ${whyBox(u,P.a,P.b,daily)}${rows.map(r=>`<div class="prow"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("")}</section>`}
   $("units").innerHTML=uh;countUp();
 
   const c=common(P.a,P.b),tot=daily?"For the day":"Total to "+fDs(P.b);
