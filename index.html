@@ -437,6 +437,18 @@ footer{align-items:center}
 .wch span{font-size:14.5px!important;font-weight:900!important;padding:4px 11px!important}
 .why.ok .wh{font-size:18px!important}
 @media (max-width:700px){.why .wh{font-size:19px!important}.why .wr{font-size:17px!important}.why .wi .wd{font-size:16.5px!important}.why .wt{font-size:16px!important}.wch span{font-size:13.5px!important}}
+/* one size everywhere */
+.why .wh,.why .wi .wd{font-size:20px!important;font-weight:900!important}
+.why .ws{font-size:15px!important;font-weight:900!important}
+.why .wr,.why .wt{font-size:17px!important;font-weight:800!important;opacity:1!important;line-height:1.35!important;color:var(--txt)!important}
+.why .wr b,.why .wt b{font-weight:900}
+.wch span{font-size:14px!important;font-weight:900!important;padding:4px 11px!important}
+.why.ok .wh{font-size:18px!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:100%}
+.why.dly{box-sizing:border-box}
+.why.lst{height:470px;box-sizing:border-box;display:flex;flex-direction:column}
+.why.lst .wl{flex:1;max-height:none!important;min-height:0}
+.why.ok{display:flex;align-items:center;justify-content:center}
+@media (max-width:700px){.why .wh,.why .wi .wd{font-size:18px!important}.why .wr,.why .wt{font-size:16px!important}.wch span{font-size:13px!important}.why.lst{height:440px}.why.dly{min-height:0}}
 </style><style>html.locked body>*:not(#lock){filter:blur(9px);pointer-events:none;user-select:none}
 html.locked body{overflow:hidden}
 #lock{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;
@@ -696,6 +708,8 @@ function parseWorkbook(wb){
 const hrs=x=>(Math.round(x*100)/100).toString()+" Hrs";
 function fgdOut(u,d){const r=D.days[d];return!!(r&&r.fr[u]!=null&&r.fr[u]<24)}
 function reasonFor(u,d){const R=D.reasons||{};let x=d;for(let k=0;k<1000;k++){const t=(R[x]||[])[u];if(t)return t;if(!fgdOut(u,x-1))return"";x--}return""}
+function eqWhy(){const w=[...document.querySelectorAll("#units .why.dly")];w.forEach(x=>x.style.height="");if(innerWidth<=700||w.length<2)return;const h=Math.max(...w.map(x=>x.offsetHeight));w.forEach(x=>x.style.height=h+"px")}
+addEventListener("resize",()=>{clearTimeout(window.__eqT);window.__eqT=setTimeout(eqWhy,150)});
 function whyBox(u,a,b,daily){
   const list=[];for(let d=a;d<=b;d++){const r=D.days[d];if(!r||r.fr[u]==null)continue;
     if(r.fr[u]<24){const ur=r.ur[u]!=null?r.ur[u]:24;list.push({d,f:r.fr[u],ur,off:ur<=0&&r.fr[u]<=0,why:reasonFor(u,d)})}}
@@ -703,14 +717,14 @@ function whyBox(u,a,b,daily){
   const rs=t=>t?esc(t):`<span class="na">Reason not entered</span>`;
   const lab=(off,full)=>off?"UNIT &amp; FGD NOT IN SERVICE":full?"FGD NOT IN SERVICE":"FGD OUT PART OF DAY";
   if(daily){const r=D.days[a];if(!r||r.fr[u]==null)return"";
-    if(!list.length)return `<div class="why ok"><div class="wh"><span>✓ FGD IN SERVICE FULL DAY</span><span>24 Hrs OUT OF 24 Hrs</span></div></div>`;
-    const x=list[0];return `<div class="why ${x.f<=0?"bad":"part"}${x.off?" uoff":""}"><div class="wh"><span class="g">${hrs(x.f)} OUT OF 24 Hrs</span></div><div class="ws dws">${lab(x.off,x.f<=0)}</div>${chips(x.ur,x.f)}<div class="wr"><b>Reason:</b> ${rs(x.why)}</div></div>`}
-  if(!list.length)return `<div class="why ok"><div class="wh"><span>✓ NO FGD OUTAGE IN THIS PERIOD</span></div></div>`;
+    if(!list.length)return `<div class="why ok dly"><div class="wh"><span>✓ FGD IN SERVICE FULL DAY</span><span>24 Hrs OUT OF 24 Hrs</span></div></div>`;
+    const x=list[0];return `<div class="why dly ${x.f<=0?"bad":"part"}${x.off?" uoff":""}"><div class="wh"><span class="g">${hrs(x.f)} OUT OF 24 Hrs</span></div><div class="ws dws">${lab(x.off,x.f<=0)}</div>${chips(x.ur,x.f)}<div class="wr"><b>Reason:</b> ${rs(x.why)}</div></div>`}
+  if(!list.length)return `<div class="why ok lst"><div class="wh"><span>✓ NO FGD OUTAGE IN THIS PERIOD</span></div></div>`;
   const g=[];list.forEach(x=>{const l=g[g.length-1];if(l&&l.b===x.d-1&&l.why===x.why&&l.off===x.off){l.b=x.d;l.n++;l.f+=x.f;l.ur+=x.ur;l.full=l.full||x.f<=0}else g.push({a:x.d,b:x.d,n:1,f:x.f,ur:x.ur,why:x.why,off:x.off,full:x.f<=0})});
   const dr=q=>q.a===q.b?fDs(q.a):(M(q.a)===M(q.b)?String(Dd(q.a)).padStart(2,"0")+"–"+fDs(q.b):fDs(q.a)+" – "+fDs(q.b));
   const tf=list.reduce((t,x)=>t+x.f,0),tu=list.reduce((t,x)=>t+x.ur,0);
-  return `<div class="why bad"><div class="wh"><span class="g">${hrs(tf)} OUT OF ${hrs(24*list.length)}</span></div>${chips(tu,tf)}
-   <div class="wl">${g.slice().reverse().map(q=>`<div class="wi ${q.off?"u":q.full?"":"p"}"><div class="wd"><span>${dr(q)}</span><span class="g">${hrs(q.f)} OUT OF ${hrs(24*q.n)}</span></div><div class="ws">${lab(q.off,q.full)}</div>${chips(q.ur,q.f)}<div class="wt">${rs(q.why)}</div></div>`).join("")}</div></div>`}
+  return `<div class="why bad lst"><div class="wh"><span class="g">${hrs(tf)} OUT OF ${hrs(24*list.length)}</span></div>${chips(tu,tf)}
+   <div class="wl">${g.slice().reverse().map(q=>`<div class="wi ${q.off?"u":q.full?"":"p"}"><div class="wd"><span>${dr(q)}</span><span class="g">${hrs(q.f)} OUT OF ${hrs(24*q.n)}</span></div><div class="ws">${lab(q.off,q.full)}</div>${chips(q.ur,q.f)}<div class="wt"><b>Reason:</b> ${rs(q.why)}</div></div>`).join("")}</div></div>`}
 /* ---------- calculations ---------- */
 let D=null;
 function* range(a,b){for(let d=a;d<=b;d++)yield d}
@@ -855,7 +869,7 @@ function render(){
     uh+=`<section class="unit" style="--uc:${UC[u]}"><div class="uhead">UNIT-${u+1}<span>660 MW</span></div>
       <div class="gtitle">FGD AVAILABILITY</div><div class="gauge2"><div class="gauge">${k.fr<=0&&k.sa!=null?gauge(null,UC[u],u+"s","FGD NOT IN SERVICE"):gauge(k.sa,UC[u],u+"s")}<div class="glabel">STANDALONE</div></div><div class="gauge">${k.uoff&&k.fr<=0?gauge(null,UC[u],u+"r","UNIT & FGD NOT IN SERVICE"):k.uoff?gauge(null,UC[u],u+"r","UNIT NOT IN SERVICE"):k.foff?gauge(null,UC[u],u+"r","FGD NOT IN SERVICE"):gauge(k.avail,UC[u],u+"r")}<div class="glabel">W.R.T. UNIT</div></div></div>
       ${whyBox(u,P.a,P.b,daily)}${rows.map(r=>`<div class="prow"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("")}</section>`}
-  $("units").innerHTML=uh;countUp();
+  $("units").innerHTML=uh;eqWhy();countUp();
 
   const c=common(P.a,P.b),tot=daily?"For the day":"Total to "+fDs(P.b);
   const tile=(t,v,unit,note,d=1,strong,tc)=>`<div class="tile"${tc?` style="--tc:${tc}"`:""}><div class="tl">${t}</div><div class="tv">${nf(v,d)}<small>${unit}</small></div><div class="tn${strong?" strong":""}">${note}</div></div>`;
