@@ -901,7 +901,7 @@ const val=(v,unit,d=1)=>v==null?`<span class="tag aw">AWAITED</span>`:`${nf(v,d)
 function drawEquip(){const box=$("eqSec");if(!box)return;const E=D.equip||[];if(!E.length){box.innerHTML="";return}
   const n0=new Date(),T=mk(n0.getFullYear(),n0.getMonth(),n0.getDate());
   const UC2={"UNIT-1":"#3F86F2","UNIT-2":"#F59A45","UNIT-3":"#2FB37E","COMMON":"#64748B"};
-  const R=E.map(x=>Object.assign({},x,{n:x.d==null?null:T-x.d})).filter(x=>x.n==null||x.n>=15).sort((a,b)=>{const o=["UNIT-1","UNIT-2","UNIT-3","COMMON"];return(o.indexOf(a.u)-o.indexOf(b.u))||((b.n==null?-1:b.n)-(a.n==null?-1:a.n))});
+  const R=E.map(x=>Object.assign({},x,{n:x.d==null||x.d>T?null:T-x.d,fut:x.d!=null&&x.d>T})).filter(x=>x.n==null||x.n>=15).sort((a,b)=>{const o=["UNIT-1","UNIT-2","UNIT-3","COMMON"];return(o.indexOf(a.u)-o.indexOf(b.u))||((b.n==null?-1:b.n)-(a.n==null?-1:a.n))});
   const col=n=>n==null?"#94A3B8":n>=45?"#B91C1C":n>=30?"#EA580C":"#D97706";
   const st=t=>/CANCEL|TBN|TO BE/i.test(t)?"w":/ISSUED/i.test(t)?"p":"s";
   const ds=d=>d==null?"—":String(Dd(d)).padStart(2,"0")+"."+String(M(d)+1).padStart(2,"0")+"."+Y(d);
@@ -909,7 +909,7 @@ function drawEquip(){const box=$("eqSec");if(!box)return;const E=D.equip||[];if(
   box.innerHTML=`<h2>EQUIPMENT NOT AVAILABLE &gt; 15 DAYS<small>AS ON ${fD(T)}</small></h2>
 <div class="card eqcard"><div class="eqcards">${["UNIT-1","UNIT-2","UNIT-3","COMMON"].map(card).join("")}<div class="eqc tot"><div class="eqc-t">TOTAL</div><div class="eqc-n">${R.length}</div><div class="eqc-s"><b>${R.filter(x=>x.n>=60).length}</b> out &gt; 60 days</div></div></div>
 ${R.length?`<div class="eqwrap"><table class="eqt"><thead><tr><th>UNIT</th><th>DEPARTMENT</th><th>EQUIPMENT OUT</th><th>OUT SINCE</th><th>NO. OF DAYS OUT</th><th>REASON / STATUS</th></tr></thead><tbody>
-${R.map((x,i)=>(i===0||R[i-1].u!==x.u?`<tr class="eqg" style="--uc:${UC2[x.u]}"><td colspan="6"><span>${x.u==="COMMON"?"COMMON SYSTEM":x.u}</span><b>${R.filter(y=>y.u===x.u).length} equipment</b></td></tr>`:"")+`<tr style="--rc:${col(x.n)};--uc:${UC2[x.u]}"><td><span class="u">${x.u}</span></td><td class="dp">${esc(x.dp||"—")}</td><td class="eqn">${esc(x.eq)}</td><td class="dt">${ds(x.d)}</td><td>${x.n==null?`<span class="d nd">CHECK DATE</span>`:`<span class="d">${x.n}<small> DAYS</small></span>`}</td><td><div class="rw">${esc(x.why||"—")}</div>${x.rm?`<span class="st ${st(x.rm)}">${esc(x.rm)}</span>`:""}</td></tr>`).join("")}
+${R.map((x,i)=>(i===0||R[i-1].u!==x.u?`<tr class="eqg" style="--uc:${UC2[x.u]}"><td colspan="6"><span>${x.u==="COMMON"?"COMMON SYSTEM":x.u}</span><b>${R.filter(y=>y.u===x.u).length} equipment</b></td></tr>`:"")+`<tr style="--rc:${col(x.n)};--uc:${UC2[x.u]}"><td><span class="u">${x.u}</span></td><td class="dp">${esc(x.dp||"—")}</td><td class="eqn">${esc(x.eq)}</td><td class="dt">${ds(x.d)}</td><td>${x.n==null?`<span class="d nd" title="${x.fut?"Date is in the future – check day/month":"Date not readable"}">CHECK DATE</span>`:`<span class="d">${x.n}<small> DAYS</small></span>`}</td><td><div class="rw">${esc(x.why||"—")}</div>${x.rm?`<span class="st ${st(x.rm)}">${esc(x.rm)}</span>`:""}</td></tr>`).join("")}
 </tbody></table></div><div class="eqleg"><span><i style="background:#D97706"></i>15–29 days</span><span><i style="background:#EA580C"></i>30–44 days</span><span><i style="background:#B91C1C"></i>45+ days</span><span class="src">Days counted automatically from OUT SINCE</span></div>`:`<p class="eqnone">✓ No equipment out for more than 15 days</p>`}</div>`}
 function render(){
   const P=period(),daily=!!P.daily;
