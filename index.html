@@ -449,6 +449,39 @@ footer{align-items:center}
 .why.lst .wl{flex:1;max-height:none!important;min-height:0;margin-top:8px;scroll-snap-type:y mandatory}.why.lst .wi{scroll-snap-align:start;flex:none}.why.lst .wch{margin-top:4px}
 .why.ok{display:flex;align-items:center;justify-content:center}
 @media (max-width:700px){.why .wh,.why .wi .wd{font-size:18px!important}.why .wr,.why .wt{font-size:16px!important}.wch span{font-size:13px!important}.why.lst{height:255px}.why.dly{min-height:0}}
+</style><style>
+.eqcard{padding:20px 22px!important}
+.eqcards{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:18px}
+.eqc{position:relative;border-radius:16px;padding:14px 16px 12px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 14%,var(--panel)),var(--panel));border:1.5px solid color-mix(in srgb,var(--c) 40%,transparent);overflow:hidden;text-align:left}
+.eqc:before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--c)}
+.eqc-t{font-weight:900;font-size:15px;letter-spacing:1.5px;color:var(--c)}
+.eqc-n{font-weight:900;font-size:46px;line-height:1.05;color:var(--c);margin-top:4px}
+.eqc-s{font-weight:800;font-size:14px;color:var(--dim)}.eqc-s b{color:var(--txt)}
+.eqc.tot{background:linear-gradient(160deg,#B91C1C,#EA580C);border:0}.eqc.tot *{color:#fff!important}.eqc.tot:before{display:none}
+.eqwrap{max-height:560px;overflow:auto;border-radius:14px}
+.eqt{width:100%;border-collapse:separate;border-spacing:0 8px;font-size:17px}
+.eqt th{text-align:left;font-size:13.5px;letter-spacing:1.2px;color:#fff;padding:12px;font-weight:900;position:sticky;top:0;z-index:1;background:#1E3A6E}
+.eqt th:first-child{border-radius:12px 0 0 12px}.eqt th:last-child{border-radius:0 12px 12px 0}
+.eqt td{background:color-mix(in srgb,var(--panel) 92%,#94A3B8 8%);padding:12px;font-weight:700;color:var(--txt);vertical-align:middle;text-align:left}
+.eqt td:first-child{border-left:6px solid var(--uc);border-radius:12px 0 0 12px}
+.eqt td:last-child{border-radius:0 12px 12px 0}
+.eqt .u{display:inline-block;padding:5px 11px;border-radius:9px;color:#fff;font-weight:900;font-size:14px;white-space:nowrap;background:var(--uc)}
+.eqt .dp{font-weight:900;color:var(--dim)}
+.eqt .eqn{font-weight:900;font-size:18.5px}
+.eqt .dt{font-weight:800;white-space:nowrap}
+.eqt .d{display:inline-block;min-width:96px;text-align:center;padding:7px 12px;border-radius:11px;font-weight:900;font-size:22px;color:#fff;background:var(--rc);box-shadow:0 4px 12px color-mix(in srgb,var(--rc) 35%,transparent);white-space:nowrap}
+.eqt .d small{font-size:12px;letter-spacing:1px}.eqt .d.nd{font-size:13px}
+.eqt .rw{font-weight:800}
+.eqt .st{display:inline-block;margin-top:6px;font-size:13.5px;font-weight:900;padding:4px 10px;border-radius:8px;line-height:1.3}
+.eqt .st.w{background:#FEF3C7;color:#92400E}.eqt .st.p{background:#DBEAFE;color:#1E40AF}.eqt .st.s{background:#F1F5F9;color:#334155}
+.eqleg{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:10px;font-weight:800;font-size:13.5px;color:var(--dim)}
+.eqleg i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}.eqleg .src{margin-left:auto;font-style:italic}
+.eqt tr.eqg td{background:none!important;border:0!important;padding:14px 4px 2px!important;border-radius:0!important}.eqt tr.eqg span{font-weight:900;font-size:17px;letter-spacing:1.5px;color:var(--uc)}.eqt tr.eqg b{margin-left:10px;font-size:13.5px;color:var(--dim);font-weight:800}.eqt tr.eqg td::before{content:none!important}
+.eqnone{font-weight:900;font-size:18px;color:#16A34A;text-align:center;margin:6px 0}
+@media (max-width:900px){.eqcards{grid-template-columns:repeat(2,1fr)}.eqc.tot{grid-column:span 2}}
+@media (max-width:700px){.eqt thead{display:none}.eqt,.eqt tbody,.eqt tr,.eqt td{display:block;width:auto}.eqt tr{margin-bottom:12px;border-left:6px solid var(--uc);border-radius:12px;overflow:hidden}
+ .eqt td{border:0!important;border-radius:0!important;padding:4px 14px}.eqt td:first-child{padding-top:12px}.eqt td:last-child{padding-bottom:14px}
+ .eqt td:nth-child(2)::before{content:"DEPT: "}.eqt td:nth-child(4)::before{content:"OUT SINCE: "}.eqc-n{font-size:38px}.eqleg .src{margin-left:0}}
 </style><style>html.locked body>*:not(#lock){filter:blur(9px);pointer-events:none;user-select:none}
 html.locked body{overflow:hidden}
 #lock{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;
@@ -570,6 +603,7 @@ html.locked body{overflow:hidden}
     <div class="card" style="border-top-color:var(--apc)"><h3>APC</h3><p id="apcSub"></p><div class="leg"><span><i style="background:linear-gradient(#8A7CF0,#D3CCFF)"></i>APC (%)</span><span><i style="background:#14A39A;height:5px;vertical-align:4px"></i>TREND LINE</span></div><div class="chart" id="chApc"></div></div>
     <h2>SYSTEM WISE ISSUES</h2>
     <div class="card issuesCard" style="border-top-color:var(--red)"><div class="chart" id="chIss"></div><div class="ilist" id="iList"></div><p class="dhint">Double-tap a department to see its defects</p></div>
+    <div id="eqSec"></div>
     <h2>DASHBOARD GUIDE</h2>
     <div class="card howto"><ul>
       <li><b>Daily:</b> Latest date by default; trend shows the previous 7 days (± 7 days for a selected date).</li>
@@ -640,6 +674,23 @@ function headMap(rows,maxRow){
       parts.push(v)}
     cols.push({c,group:parts.slice(0,-1).join(" | "),sub:parts[parts.length-1]||"",all:parts.join(" | ")})}
   return cols}
+function readEquip(wb){const out=[];
+  const names=(wb.SheetNames||[]).filter(n=>/EQUIP|^EQ[ _-]/i.test(n));
+  const sec=v=>{const t=NORM(v).replace(/\s+/g,"");let m=/^UNIT-?([123])(\b|$|[^0-9])/.exec(t);if(m)return"UNIT-"+m[1];if(/^COMMON/.test(t))return"COMMON";return null};
+  for(const nm of names){const rows=XLSX.utils.sheet_to_json(wb.Sheets[nm],{header:1,raw:true,defval:null})||[];
+    let unit=sec(nm.replace(/^EQ[ _-]*/i,""));let H=null;
+    for(const r0 of rows){const r=r0||[];const cells=r.map(v=>v==null?"":String(v).trim());
+      const nonEmpty=cells.filter(Boolean);
+      if(nonEmpty.length&&nonEmpty.length<=2){const sc=sec(nonEmpty[0]);if(sc){unit=sc;continue}}
+      const up=cells.map(NORM);
+      if(up.some(x=>/^EQUIPMENT$|^EQUIPMENT OUT$|^EQUIPMENT NAME$/.test(x))&&up.some(x=>/OUT SINCE|DATE/.test(x))){
+        const f=re=>up.findIndex(x=>re.test(x));
+        H={eq:f(/^EQUIPMENT/),no:f(/NOTIF|PTW NO/),d:f(/OUT SINCE|^DATE/),dp:f(/DEPART/),why:f(/REASON/),rm:f(/REMARK|STATUS/,),u:f(/^UNIT$/)};
+        if(H.rm===H.why)H.rm=up.findIndex((x,i)=>i!==H.why&&/REMARK|STATUS/.test(x));continue}
+      if(!H)continue;const eq=H.eq>=0?cells[H.eq]:"";if(!eq||/^EQUIPMENT/i.test(eq))continue;
+      const d=toDay(r[H.d]);const u=H.u>=0&&sec(cells[H.u])||unit||"COMMON";
+      out.push({u,eq,no:H.no>=0?cells[H.no]:"",d,dp:H.dp>=0?cells[H.dp]:"",why:H.why>=0?cells[H.why]:"",rm:H.rm>=0?cells[H.rm]:""})}}
+  return out}
 function parseWorkbook(wb){
   const de=sheetRows(wb,"DAILY_ENTRY");
   if(!de)throw new Error("This file has no DAILY_ENTRY sheet. Please upload the FGD logbook Excel.");
@@ -650,7 +701,7 @@ function parseWorkbook(wb){
   const one=(re,not)=>{const h=H.find(x=>re.test(x.sub)&&!(not&&not.test(x.sub)))||H.find(x=>re.test(x.all)&&!(not&&not.test(x.all))&&!/UNIT ?[123]$/.test(x.sub));return h?h.c:null};
   const tri=(re,not)=>{const g=H.filter(x=>re.test(x.group)&&!(not&&not.test(x.group)));const u=[1,2,3].map(n=>{const h=g.find(x=>new RegExp("UNIT ?-?"+n+"$").test(x.sub));return h?h.c:null});
     if(u.every(v=>v==null)&&g.length>=3)return[g[0].c,g[1].c,g[2].c];return u};
-  const C={date:one(/(^| )DATE( |$)/),load:tri(/LOAD/),ur:tri(/UNIT RUN/),fr:tri(/FGD RUN/),sin:tri(/INLET/),sout:tri(/OUTLET/),op:tri(/OPACITY/),
+  const C={date:one(/(^| )DATE( |$)/),load:tri(/LOAD/),ur:tri(/UNIT RUN/),fr:tri(/FGD RUN/),sin:tri(/INLET/,/NOX/),sout:tri(/OUTLET/,/NOX/),op:tri(/OPACITY/),nox:tri(/NOX/),
     fmu:one(/FGD.*(MU|CONSUMPTION)|CONSUMPTION.*FGD/,/PRODUCTION/),umu:one(/(UNIT|GEN).*PRODUCTION|PRODUCTION.*MU/),
     water:one(/PROC.*WAT|PROCESS/),cw:one(/CLAR|CLEAR|CLRF/),gp:one(/GYPSUM ?PRODUCED|GYPSUM PRODUCTION/),lc:one(/LIMESTONE ?CONSUMED|LIMESTONE CONSUMPTION/),
     wbm:one(/BALL ?MILL/),dew:one(/DEWATERING/)};
@@ -661,7 +712,7 @@ function parseWorkbook(wb){
   const days={};let firstD=null,latest=null;
   for(let i=first;i<de.length;i++){const r=de[i]||[];const d=toDay(r[C.date]);if(d==null)continue;
     const g=c=>c==null?null:num(r[c]);const t3=a=>a.map(g);
-    const rec={load:t3(C.load),ur:t3(C.ur),fr:t3(C.fr),sin:t3(C.sin),sout:t3(C.sout),op:t3(C.op),fmu:g(C.fmu),umu:g(C.umu),water:g(C.water),cw:g(C.cw),gp:g(C.gp),lc:g(C.lc),wbm:g(C.wbm),dew:g(C.dew)};
+    const rec={load:t3(C.load),ur:t3(C.ur),fr:t3(C.fr),sin:t3(C.sin),sout:t3(C.sout),op:t3(C.op),nox:t3(C.nox),fmu:g(C.fmu),umu:g(C.umu),water:g(C.water),cw:g(C.cw),gp:g(C.gp),lc:g(C.lc),wbm:g(C.wbm),dew:g(C.dew)};
     days[d]=rec;if(firstD==null||d<firstD)firstD=d;
     if(rec.fr.some(x=>x!=null)&&(latest==null||d>latest))latest=d}
   if(latest==null)throw new Error("No FGD running hours found in DAILY_ENTRY.");
@@ -703,7 +754,7 @@ function parseWorkbook(wb){
       i=h.findIndex(x=>new RegExp("^UNIT ?-?"+n+"$").test(x));if(i>=0){for(let j=i+1;j<Math.min(h.length,i+3);j++)if(/REASON/.test(h[j]))return j}return -1});
     for(let i=hi+1;i<rr.length;i++){const r=rr[i]||[];const d=toDay(r[dc]);if(d==null)continue;
       const t=rc.map(c=>c<0||r[c]==null?"":String(r[c]).replace(/\s+/g," ").trim());if(t.some(Boolean))reasons[d]=t}}}
-  return{days,trucks,issues,defects,first:first_,latest,miss,hasCW:C.cw!=null,reasons}}
+  return{days,trucks,issues,defects,first:first_,latest,miss,hasCW:C.cw!=null,reasons,hasNox:C.nox.some(v=>v!=null),equip:readEquip(wb)}}
 /* ---------- FGD not-available reasons ---------- */
 const hrs=x=>(Math.round(x*100)/100).toString()+" Hrs";
 function fgdOut(u,d){const r=D.days[d];return!!(r&&r.fr[u]!=null&&r.fr[u]<24)}
@@ -729,15 +780,15 @@ function whyBox(u,a,b,daily){
 let D=null;
 function* range(a,b){for(let d=a;d<=b;d++)yield d}
 function unitKpi(u,a,b,daily){
-  let lS=0,lN=0,iS=0,iN=0,oS=0,oN=0,eS=0,eN=0,pS=0,pN=0,fr=0,ur=0,nd=0,any=false;
+  let lS=0,lN=0,iS=0,iN=0,oS=0,oN=0,eS=0,eN=0,pS=0,pN=0,xS=0,xN=0,fr=0,ur=0,nd=0,any=false;
   for(const d of range(a,b)){const r=D.days[d];if(!r)continue;
     if(r.load[u]!=null){lS+=r.load[u];lN++}
     if(r.op[u]!=null){pS+=r.op[u];pN++}
     const f=r.fr[u];if(f!=null){any=true;nd++;fr+=f;ur+=(r.ur[u]!=null?r.ur[u]:24)}
-    if(f!=null&&f>0){if(r.sin[u]!=null){iS+=r.sin[u];iN++}if(r.sout[u]!=null){oS+=r.sout[u];oN++}
+    if(f!=null&&f>0){if(r.nox&&r.nox[u]!=null){xS+=r.nox[u];xN++}if(r.sin[u]!=null){iS+=r.sin[u];iN++}if(r.sout[u]!=null){oS+=r.sout[u];oN++}
       if(r.sin[u]!=null&&r.sout[u]!=null&&r.sin[u]>0){eS+=(r.sin[u]-r.sout[u])/r.sin[u];eN++}}}
   const rd=D.days[a];const nis=daily&&rd&&rd.fr[u]===0;
-  return{load:lN?lS/lN:null,sin:iN?iS/iN:null,sout:oN?oS/oN:null,eff:eN?eS/eN*100:null,op:pN?pS/pN:null,fr,ur,avail:any&&ur>0?Math.min(100,fr/ur*100):null,sa:any&&nd?Math.min(100,fr/(24*nd)*100):null,uoff:any&&ur<=0,foff:any&&ur>0&&fr<=0,nis}}
+  return{load:lN?lS/lN:null,sin:iN?iS/iN:null,sout:oN?oS/oN:null,eff:eN?eS/eN*100:null,op:pN?pS/pN:null,nox:xN?xS/xN:null,fr,ur,avail:any&&ur>0?Math.min(100,fr/ur*100):null,sa:any&&nd?Math.min(100,fr/(24*nd)*100):null,uoff:any&&ur<=0,foff:any&&ur>0&&fr<=0,nis}}
 function common(a,b){const s={fmu:0,umu:0,water:0,cw:0,gp:0,lc:0,wbm:0,dew:0,gs:0,gt:0,lr:0,lt:0};
   for(const d of range(a,b)){const r=D.days[d];if(r)for(const k of["fmu","umu","water","cw","gp","lc","wbm","dew"])if(r[k]!=null)s[k]+=r[k];
     const t=D.trucks[d];if(t)for(const k of["gs","gt","lr","lt"])if(t[k]!=null)s[k]+=t[k]}
@@ -847,6 +898,19 @@ function donut(items,sel){
 const UC=["var(--u1)","var(--u2)","var(--u3)"];
 const SOFT=[["#3F86F2","#A9CBFF"],["#F59A45","#FFD6AC"],["#2FB37E","#A6E6C9"]];const APC_SOFT=["#8A7CF0","#D3CCFF"];
 const val=(v,unit,d=1)=>v==null?`<span class="tag aw">AWAITED</span>`:`${nf(v,d)}<small>${unit}</small>`;
+function drawEquip(){const box=$("eqSec");if(!box)return;const E=D.equip||[];if(!E.length){box.innerHTML="";return}
+  const n0=new Date(),T=mk(n0.getFullYear(),n0.getMonth(),n0.getDate());
+  const UC2={"UNIT-1":"#3F86F2","UNIT-2":"#F59A45","UNIT-3":"#2FB37E","COMMON":"#64748B"};
+  const R=E.map(x=>Object.assign({},x,{n:x.d==null?null:T-x.d})).filter(x=>x.n==null||x.n>=15).sort((a,b)=>{const o=["UNIT-1","UNIT-2","UNIT-3","COMMON"];return(o.indexOf(a.u)-o.indexOf(b.u))||((b.n==null?-1:b.n)-(a.n==null?-1:a.n))});
+  const col=n=>n==null?"#94A3B8":n>=45?"#B91C1C":n>=30?"#EA580C":"#D97706";
+  const st=t=>/CANCEL|TBN|TO BE/i.test(t)?"w":/ISSUED/i.test(t)?"p":"s";
+  const ds=d=>d==null?"—":String(Dd(d)).padStart(2,"0")+"."+String(M(d)+1).padStart(2,"0")+"."+Y(d);
+  const card=k=>{const L=R.filter(x=>x.u===k),mx=Math.max(0,...L.map(x=>x.n||0));return `<div class="eqc" style="--c:${UC2[k]}"><div class="eqc-t">${k==="COMMON"?"COMMON SYSTEM":k}</div><div class="eqc-n">${L.length}</div><div class="eqc-s">${L.length?`oldest <b>${mx} days</b>`:"all available"}</div></div>`};
+  box.innerHTML=`<h2>EQUIPMENT NOT AVAILABLE &gt; 15 DAYS<small>AS ON ${fD(T)}</small></h2>
+<div class="card eqcard"><div class="eqcards">${["UNIT-1","UNIT-2","UNIT-3","COMMON"].map(card).join("")}<div class="eqc tot"><div class="eqc-t">TOTAL</div><div class="eqc-n">${R.length}</div><div class="eqc-s"><b>${R.filter(x=>x.n>=60).length}</b> out &gt; 60 days</div></div></div>
+${R.length?`<div class="eqwrap"><table class="eqt"><thead><tr><th>UNIT</th><th>DEPARTMENT</th><th>EQUIPMENT OUT</th><th>OUT SINCE</th><th>NO. OF DAYS OUT</th><th>REASON / STATUS</th></tr></thead><tbody>
+${R.map((x,i)=>(i===0||R[i-1].u!==x.u?`<tr class="eqg" style="--uc:${UC2[x.u]}"><td colspan="6"><span>${x.u==="COMMON"?"COMMON SYSTEM":x.u}</span><b>${R.filter(y=>y.u===x.u).length} equipment</b></td></tr>`:"")+`<tr style="--rc:${col(x.n)};--uc:${UC2[x.u]}"><td><span class="u">${x.u}</span></td><td class="dp">${esc(x.dp||"—")}</td><td class="eqn">${esc(x.eq)}</td><td class="dt">${ds(x.d)}</td><td>${x.n==null?`<span class="d nd">CHECK DATE</span>`:`<span class="d">${x.n}<small> DAYS</small></span>`}</td><td><div class="rw">${esc(x.why||"—")}</div>${x.rm?`<span class="st ${st(x.rm)}">${esc(x.rm)}</span>`:""}</td></tr>`).join("")}
+</tbody></table></div><div class="eqleg"><span><i style="background:#D97706"></i>15–29 days</span><span><i style="background:#EA580C"></i>30–44 days</span><span><i style="background:#B91C1C"></i>45+ days</span><span class="src">Days counted automatically from OUT SINCE</span></div>`:`<p class="eqnone">✓ No equipment out for more than 15 days</p>`}</div>`}
 function render(){
   const P=period(),daily=!!P.daily;
   $("upto").textContent="DATA UP TO "+fD(D.latest);
@@ -865,11 +929,11 @@ function render(){
   for(let u=0;u<3;u++){const k=unitKpi(u,P.a,P.b,daily);
     const sox=(v,unit,d)=>k.nis?`<span class="tag nis">FGD NOT IN SERVICE</span>`:val(v,unit,d);
     const rows=[["AVG. LOAD",k.uoff?`<span class="tag uns">UNIT NOT IN SERVICE</span>`:k.load==null?"—":val(k.load,"MW")],["AVG. SOx INLET",sox(k.sin,"mg/Nm³")],["AVG. SOx OUTLET",sox(k.sout,"mg/Nm³")],
-      ["SOx REMOVAL EFFICIENCY",sox(k.eff,"%",2)],["AVG. OPACITY",k.nis?`<span class="tag nis">FGD NOT IN SERVICE</span>`:k.op==null?"—":val(k.op,"mg/Nm³")]];
+      ["SOx REMOVAL EFFICIENCY",sox(k.eff,"%",2)],...(D.hasNox?[["AVG. NOx OUTLET",sox(k.nox,"mg/Nm³")]]:[]),["AVG. OPACITY",k.nis?`<span class="tag nis">FGD NOT IN SERVICE</span>`:k.op==null?"—":val(k.op,"mg/Nm³")]];
     uh+=`<section class="unit" style="--uc:${UC[u]}"><div class="uhead">UNIT-${u+1}<span>660 MW</span></div>
       <div class="gtitle">FGD AVAILABILITY</div><div class="gauge2"><div class="gauge">${k.fr<=0&&k.sa!=null?gauge(null,UC[u],u+"s","FGD NOT IN SERVICE"):gauge(k.sa,UC[u],u+"s")}<div class="glabel">STANDALONE</div></div><div class="gauge">${k.uoff&&k.fr<=0?gauge(null,UC[u],u+"r","UNIT & FGD NOT IN SERVICE"):k.uoff?gauge(null,UC[u],u+"r","UNIT NOT IN SERVICE"):k.foff?gauge(null,UC[u],u+"r","FGD NOT IN SERVICE"):gauge(k.avail,UC[u],u+"r")}<div class="glabel">W.R.T. UNIT</div></div></div>
       ${whyBox(u,P.a,P.b,daily)}${rows.map(r=>`<div class="prow"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("")}</section>`}
-  $("units").innerHTML=uh;eqWhy();countUp();
+  $("units").innerHTML=uh;drawEquip();eqWhy();countUp();
 
   const c=common(P.a,P.b),tot=daily?"For the day":"Total to "+fDs(P.b);
   const tile=(t,v,unit,note,d=1,strong,tc)=>`<div class="tile"${tc?` style="--tc:${tc}"`:""}><div class="tl">${t}</div><div class="tv">${nf(v,d)}<small>${unit}</small></div><div class="tn${strong?" strong":""}">${note}</div></div>`;
