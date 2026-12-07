@@ -450,38 +450,30 @@ footer{align-items:center}
 .why.ok{display:flex;align-items:center;justify-content:center}
 @media (max-width:700px){.why .wh,.why .wi .wd{font-size:18px!important}.why .wr,.why .wt{font-size:16px!important}.wch span{font-size:13px!important}.why.lst{height:255px}.why.dly{min-height:0}}
 </style><style>
-.eqcard{padding:20px 22px!important}
-.eqcards{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:18px}
-.eqc{position:relative;border-radius:16px;padding:14px 16px 12px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 14%,var(--panel)),var(--panel));border:1.5px solid color-mix(in srgb,var(--c) 40%,transparent);overflow:hidden;text-align:left}
-.eqc:before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--c)}
-.eqc-t{font-weight:900;font-size:15px;letter-spacing:1.5px;color:var(--c)}
-.eqc-n{font-weight:900;font-size:46px;line-height:1.05;color:var(--c);margin-top:4px}
-.eqc-s{font-weight:800;font-size:14px;color:var(--dim)}.eqc-s b{color:var(--txt)}
-.eqc.tot{background:linear-gradient(160deg,#B91C1C,#EA580C);border:0}.eqc.tot *{color:#fff!important}.eqc.tot:before{display:none}
-.eqwrap{max-height:560px;overflow:auto;border-radius:14px}
-.eqt{width:100%;border-collapse:separate;border-spacing:0 8px;font-size:17px}
-.eqt th{text-align:left;font-size:13.5px;letter-spacing:1.2px;color:#fff;padding:12px;font-weight:900;position:sticky;top:0;z-index:1;background:#1E3A6E}
-.eqt th:first-child{border-radius:12px 0 0 12px}.eqt th:last-child{border-radius:0 12px 12px 0}
-.eqt td{background:color-mix(in srgb,var(--panel) 92%,#94A3B8 8%);padding:12px;font-weight:700;color:var(--txt);vertical-align:middle;text-align:left}
-.eqt td:first-child{border-left:6px solid var(--uc);border-radius:12px 0 0 12px}
-.eqt td:last-child{border-radius:0 12px 12px 0}
-.eqt .u{display:inline-block;padding:5px 11px;border-radius:9px;color:#fff;font-weight:900;font-size:14px;white-space:nowrap;background:var(--uc)}
-.eqt .dp{font-weight:900;color:var(--dim)}
-.eqt .eqn{font-weight:900;font-size:18.5px}
-.eqt .dt{font-weight:800;white-space:nowrap}
-.eqt .d{display:inline-block;min-width:96px;text-align:center;padding:7px 12px;border-radius:11px;font-weight:900;font-size:22px;color:#fff;background:var(--rc);box-shadow:0 4px 12px color-mix(in srgb,var(--rc) 35%,transparent);white-space:nowrap}
-.eqt .d small{font-size:12px;letter-spacing:1px}.eqt .d.nd{font-size:13px}
-.eqt .rw{font-weight:800}
-.eqt .st{display:inline-block;margin-top:6px;font-size:13.5px;font-weight:900;padding:4px 10px;border-radius:8px;line-height:1.3}
-.eqt .st.w{background:#FEF3C7;color:#92400E}.eqt .st.p{background:#DBEAFE;color:#1E40AF}.eqt .st.s{background:#F1F5F9;color:#334155}
-.eqleg{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:10px;font-weight:800;font-size:13.5px;color:var(--dim)}
-.eqleg i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}.eqleg .src{margin-left:auto;font-style:italic}
-.eqt tr.eqg td{background:none!important;border:0!important;padding:14px 4px 2px!important;border-radius:0!important}.eqt tr.eqg span{font-weight:900;font-size:17px;letter-spacing:1.5px;color:var(--uc)}.eqt tr.eqg b{margin-left:10px;font-size:13.5px;color:var(--dim);font-weight:800}.eqt tr.eqg td::before{content:none!important}
-.eqnone{font-weight:900;font-size:18px;color:#16A34A;text-align:center;margin:6px 0}
-@media (max-width:900px){.eqcards{grid-template-columns:repeat(2,1fr)}.eqc.tot{grid-column:span 2}}
-@media (max-width:700px){.eqt thead{display:none}.eqt,.eqt tbody,.eqt tr,.eqt td{display:block;width:auto}.eqt tr{margin-bottom:12px;border-left:6px solid var(--uc);border-radius:12px;overflow:hidden}
- .eqt td{border:0!important;border-radius:0!important;padding:4px 14px}.eqt td:first-child{padding-top:12px}.eqt td:last-child{padding-bottom:14px}
- .eqt td:nth-child(2)::before{content:"DEPT: "}.eqt td:nth-child(4)::before{content:"OUT SINCE: "}.eqc-n{font-size:38px}.eqleg .src{margin-left:0}}
+.eqcard{padding:22px 24px!important}
+.eqstrip{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.eqp{display:inline-flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:999px;font-weight:900;font-size:17px;letter-spacing:1px;color:var(--c);border:2px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.eqp b{min-width:36px;height:36px;border-radius:999px;display:grid;place-items:center;background:var(--c);color:#fff;font-size:20px}
+.eqp.zero{opacity:.45}
+.eqp.tot{--c:#B91C1C;margin-left:auto}
+.eqlist{max-height:640px;overflow:auto;padding-right:4px}
+.eqgrp{margin-bottom:14px}
+.eqgh{font-weight:900;font-size:20px;letter-spacing:2px;color:var(--uc);margin:4px 2px 8px;display:flex;align-items:center;gap:10px}
+.eqgh:after{content:"";flex:1;height:2px;background:color-mix(in srgb,var(--uc) 35%,transparent)}
+.eqi{display:grid;grid-template-columns:1fr 210px 112px;align-items:center;gap:20px;padding:16px 18px;margin-bottom:10px;border-radius:14px;border-left:7px solid var(--uc);background:color-mix(in srgb,var(--panel) 93%,#94A3B8 7%);text-align:left}
+.eqi-m{min-width:0}
+.eqi-n{font-weight:900;font-size:24px;color:var(--txt);line-height:1.15}
+.eqi-w{font-weight:800;font-size:19px;color:var(--txt);opacity:.9;margin-top:4px;line-height:1.3}
+.eqi-m .st{display:inline-block;margin-top:8px;font-size:15px;font-weight:900;padding:4px 11px;border-radius:8px}
+.eqi-m .st.w{background:#FEF3C7;color:#92400E}.eqi-m .st.p{background:#DBEAFE;color:#1E40AF}.eqi-m .st.s{background:#F1F5F9;color:#334155}
+.eqi-k{display:flex;flex-direction:column;gap:8px;padding-left:18px;border-left:2px solid color-mix(in srgb,var(--dim) 25%,transparent)}
+.eqi-k small{display:block;font-size:12.5px;font-weight:900;letter-spacing:1.5px;color:var(--dim)}
+.eqi-k b{display:block;font-size:20px;font-weight:900;color:var(--txt);line-height:1.2}
+.eqi-d{flex:none;width:112px;height:92px;border-radius:16px;background:var(--rc);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 6px 16px color-mix(in srgb,var(--rc) 35%,transparent)}
+.eqi-d b{font-size:40px;font-weight:900;line-height:1}.eqi-d small{font-size:14px;font-weight:900;letter-spacing:2px;margin-top:2px}
+.eqi-d b.nd{font-size:17px;text-align:center;line-height:1.15}
+.eqnone{font-weight:900;font-size:20px;color:#16A34A;text-align:center;margin:6px 0}
+@media (max-width:700px){.eqp{font-size:15px}.eqp.tot{margin-left:0}.eqi{grid-template-columns:minmax(0,1fr) 80px;gap:10px 12px;padding:12px}.eqi-k{grid-column:1;flex-direction:row;flex-wrap:wrap;gap:4px 18px;min-width:0;padding-left:0;border-left:0}.eqi-k b{font-size:17px}.eqi-d{grid-row:1/span 2;grid-column:2;align-self:center}.eqi-m{grid-column:1}.eqi-n{font-size:21px}.eqi-w{font-size:17px}.eqi-f{font-size:14.5px}.eqi-d{width:80px;height:76px}.eqi-d b{font-size:32px}}
 </style><style>html.locked body>*:not(#lock){filter:blur(9px);pointer-events:none;user-select:none}
 html.locked body{overflow:hidden}
 #lock{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;
@@ -906,11 +898,13 @@ function drawEquip(){const box=$("eqSec");if(!box)return;const E=D.equip||[];if(
   const st=t=>/CANCEL|TBN|TO BE/i.test(t)?"w":/ISSUED/i.test(t)?"p":"s";
   const ds=d=>d==null?"—":String(Dd(d)).padStart(2,"0")+"."+String(M(d)+1).padStart(2,"0")+"."+Y(d);
   const card=k=>{const L=R.filter(x=>x.u===k),mx=Math.max(0,...L.map(x=>x.n||0));return `<div class="eqc" style="--c:${UC2[k]}"><div class="eqc-t">${k==="COMMON"?"COMMON SYSTEM":k}</div><div class="eqc-n">${L.length}</div><div class="eqc-s">${L.length?`oldest <b>${mx} days</b>`:"all available"}</div></div>`};
+  const grp=["UNIT-1","UNIT-2","UNIT-3","COMMON"];
   box.innerHTML=`<h2>EQUIPMENT NOT AVAILABLE &gt; 15 DAYS<small>AS ON ${fD(T)}</small></h2>
-<div class="card eqcard"><div class="eqcards">${["UNIT-1","UNIT-2","UNIT-3","COMMON"].map(card).join("")}<div class="eqc tot"><div class="eqc-t">TOTAL</div><div class="eqc-n">${R.length}</div><div class="eqc-s"><b>${R.filter(x=>x.n>=60).length}</b> out &gt; 60 days</div></div></div>
-${R.length?`<div class="eqwrap"><table class="eqt"><thead><tr><th>UNIT</th><th>DEPARTMENT</th><th>EQUIPMENT OUT</th><th>OUT SINCE</th><th>NO. OF DAYS OUT</th><th>REASON / STATUS</th></tr></thead><tbody>
-${R.map((x,i)=>(i===0||R[i-1].u!==x.u?`<tr class="eqg" style="--uc:${UC2[x.u]}"><td colspan="6"><span>${x.u==="COMMON"?"COMMON SYSTEM":x.u}</span><b>${R.filter(y=>y.u===x.u).length} equipment</b></td></tr>`:"")+`<tr style="--rc:${col(x.n)};--uc:${UC2[x.u]}"><td><span class="u">${x.u}</span></td><td class="dp">${esc(x.dp||"—")}</td><td class="eqn">${esc(x.eq)}</td><td class="dt">${ds(x.d)}</td><td>${x.n==null?`<span class="d nd" title="${x.fut?"Date is in the future – check day/month":"Date not readable"}">CHECK DATE</span>`:`<span class="d">${x.n}<small> DAYS</small></span>`}</td><td><div class="rw">${esc(x.why||"—")}</div>${x.rm?`<span class="st ${st(x.rm)}">${esc(x.rm)}</span>`:""}</td></tr>`).join("")}
-</tbody></table></div><div class="eqleg"><span><i style="background:#D97706"></i>15–29 days</span><span><i style="background:#EA580C"></i>30–44 days</span><span><i style="background:#B91C1C"></i>45+ days</span><span class="src">Days counted automatically from OUT SINCE</span></div>`:`<p class="eqnone">✓ No equipment out for more than 15 days</p>`}</div>`}
+<div class="card eqcard"><div class="eqstrip">${grp.map(k=>{const n=R.filter(x=>x.u===k).length;return `<span class="eqp${n?"":" zero"}" style="--c:${UC2[k]}">${k==="COMMON"?"COMMON":k}<b>${n}</b></span>`}).join("")}<span class="eqp tot">TOTAL<b>${R.length}</b></span></div>
+${R.length?`<div class="eqlist">${grp.filter(k=>R.some(x=>x.u===k)).map(k=>`<div class="eqgrp" style="--uc:${UC2[k]}"><div class="eqgh">${k==="COMMON"?"COMMON SYSTEM":k}</div>
+${R.filter(x=>x.u===k).map(x=>`<div class="eqi" style="--rc:${col(x.n)}"><div class="eqi-m"><div class="eqi-n">${esc(x.eq)}</div><div class="eqi-w">${esc(x.why||"—")}</div></div>
+<div class="eqi-k"><div><small>DEPARTMENT</small><b>${esc(x.dp||"—")}</b></div><div><small>OUT SINCE</small><b>${ds(x.d)}</b></div></div>
+<div class="eqi-d">${x.n==null?`<b class="nd">CHECK<br>DATE</b>`:`<b>${x.n}</b><small>DAYS</small>`}</div></div>`).join("")}</div>`).join("")}</div>`:`<p class="eqnone">✓ No equipment out for more than 15 days</p>`}</div>`}
 function render(){
   const P=period(),daily=!!P.daily;
   $("upto").textContent="DATA UP TO "+fD(D.latest);
