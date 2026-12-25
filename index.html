@@ -1197,8 +1197,8 @@ function makeReport(){
   const tc=(w,t,o={})=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.span>1?`<w:gridSpan w:val="${o.span}"/>`:""}${o.vm?`<w:vMerge${o.vm==="r"?' w:val="restart"':""}/>`:""}${o.bd||""}${o.fill?`<w:shd w:val="clear" w:color="auto" w:fill="${o.fill}"/>`:""}<w:vAlign w:val="center"/></w:tcPr>${o.raw||p(t,o)}</w:tc>`;
   const tr=(cells,o={})=>`<w:tr><w:trPr><w:cantSplit/>${o.h?"<w:tblHeader/>":""}${o.ht?`<w:trHeight w:val="${o.ht}"/>`:""}</w:trPr>${cells.join("")}</w:tr>`;
   const tbl=(grid,rows,o={})=>{const bc=o.bc||"C9D6E8",bv=o.nb?"nil":"single";
-    return `<w:tbl><w:tblPr><w:tblW w:w="${o.w||W}" w:type="dxa"/><w:jc w:val="${o.jc||"center"}"/><w:tblBorders>${["top","left","bottom","right","insideH","insideV"].map(x=>`<w:${x} w:val="${bv}" w:sz="${o.bs||4}" w:space="0" w:color="${bc}"/>`).join("")}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="${o.pad==null?50:o.pad}" w:type="dxa"/><w:left w:w="70" w:type="dxa"/><w:bottom w:w="${o.pad==null?50:o.pad}" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar><w:tblLook w:val="0000" w:firstRow="0" w:lastRow="0" w:firstColumn="0" w:lastColumn="0" w:noHBand="1" w:noVBand="1"/></w:tblPr><w:tblGrid>${grid.map(g=>`<w:gridCol w:w="${g}"/>`).join("")}</w:tblGrid>${rows.join("")}</w:tbl>`};
-  const pic=(rid,id,cx,cy,jc)=>`<w:p><w:pPr><w:spacing w:before="0" w:after="0"/><w:jc w:val="${jc}"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${id}" name="Logo ${id}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${id}" name="Logo ${id}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
+    return `<w:tbl><w:tblPr><w:tblW w:w="${o.w||W}" w:type="dxa"/><w:jc w:val="${o.jc||"center"}"/><w:tblBorders>${["top","left","bottom","right"].map(x=>`<w:${x} w:val="${bv}" w:sz="${o.obs||12}" w:space="0" w:color="${o.oc||"000000"}"/>`).join("")}${["insideH","insideV"].map(x=>`<w:${x} w:val="${bv}" w:sz="6" w:space="0" w:color="000000"/>`).join("")}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="${o.pad==null?50:o.pad}" w:type="dxa"/><w:left w:w="70" w:type="dxa"/><w:bottom w:w="${o.pad==null?50:o.pad}" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar><w:tblLook w:val="0000" w:firstRow="0" w:lastRow="0" w:firstColumn="0" w:lastColumn="0" w:noHBand="1" w:noVBand="1"/></w:tblPr><w:tblGrid>${grid.map(g=>`<w:gridCol w:w="${g}"/>`).join("")}</w:tblGrid>${rows.join("")}</w:tbl>`};
+  const pic=(rid,id,cx,cy)=>`<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${id}" name="Logo ${id}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${id}" name="Logo ${id}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
   /* colours */
   const NAVY="0B3A75",LT="EAF1FB",LTX="0B2F63",SLF="F5F8FD",SLX="1565B8",UCOL=["2F72D6","E8862F","2F9E74"],WH="FFFFFF";
   /* number helpers */
@@ -1271,7 +1271,7 @@ function makeReport(){
   rows.push(rTri("","E. Absorber Density (kg/m³)",prm("den",f0)));
   rows.push(tr([tc(SL+DS,"TRIAL RUN PENDING AFTER PTW CANCELLATION:-",{span:2,fill:LT,c:LTX,sz:25}),tc(ALL,"NIL",Object.assign({span:4},T))]));
   /* ---- equipment ---- */
-  const EG=[1100,420,1350,1250,1050,800,2000,1700,796],ES=19,ord=["UNIT-1","UNIT-2","UNIT-3","COMMON"];
+  const EG=[1100,420,1350,1250,1050,920,1880,1700,796],ES=19,ord=["UNIT-1","UNIT-2","UNIT-3","COMMON"];
   const EQ=(D.equip||[]).map(x=>Object.assign({},x,{n:x.d==null?null:b-x.d})).filter(x=>x.n==null||x.n>=15)
     .sort((x,y)=>(ord.indexOf(x.u)-ord.indexOf(y.u))||((y.n==null?-1:y.n)-(x.n==null?-1:x.n)));
   const er=[];
@@ -1295,12 +1295,12 @@ function makeReport(){
   const title=daily?"FGD DAILY REPORT":kind==="MONTHLY"?"FGD MONTHLY REPORT":"FGD YEARLY REPORT";
   const dtxt=daily?"Date: "+ds(b):kind==="MONTHLY"?"Month: "+MON[M(b)]+" "+Y(b)+"  ("+ds(a)+" to "+ds(b)+")":"FY "+fyL(b)+"  ("+ds(a)+" to "+ds(b)+")";
   const EMU=914400;
-  const head=tbl([5233,5233],[tr([tc(5233,"",{raw:pic("rI1",1,Math.round(1.30*EMU),Math.round(0.65*EMU),"left")}),tc(5233,"",{raw:pic("rI2",2,Math.round(1.37*EMU),Math.round(0.65*EMU),"right")})])],{nb:true,pad:0});
+  const head=`<w:p><w:pPr><w:tabs><w:tab w:val="right" w:pos="${W}"/></w:tabs><w:spacing w:before="0" w:after="0"/><w:ind w:left="0" w:right="0"/></w:pPr>${pic("rI1",1,Math.round(1.30*EMU),Math.round(0.65*EMU))}<w:r><w:tab/></w:r>${pic("rI2",2,Math.round(1.37*EMU),Math.round(0.65*EMU))}</w:p>`;
   const band=tbl([W],[tr([tc(W,"",{fill:"0E4A8E",bd:`<w:tcBorders><w:bottom w:val="single" w:sz="36" w:space="0" w:color="E3A81F"/></w:tcBorders>`,
-      raw:p(title,{c:WH,sz:52,sp:60,bf:90})+p("SIPAT SUPER THERMAL POWER PROJECT · STAGE-I (3 × 660 MW)",{c:"DCE9FB",sz:24,sp:30,af:90})})])],{nb:true,pad:40});
+      raw:p(title,{c:WH,sz:52,sp:60,bf:90})+p("SIPAT SUPER THERMAL POWER PROJECT · STAGE-I (3 × 660 MW)",{c:"DCE9FB",sz:24,sp:30,af:90})})])],{nb:true,pad:40,oc:"0E4A8E"});
   const dw=daily?3000:6400;
-  const dbox=tbl([dw],[tr([tc(dw,dtxt,{fill:"FFF5DA",sz:28})])],{w:dw,jc:"right",bc:"E3A81F",bs:12,pad:60});
-  const body=head+gap(120)+band+gap(160)+dbox+gap(160)+tbl(G,rows)+gap(240)+tbl(EG,er)+mt+
+  const dbox=tbl([dw],[tr([tc(dw,dtxt,{fill:"FFF5DA",sz:28})])],{w:dw,jc:"right",pad:60});
+  const body=head+gap(120)+band+gap(160)+dbox+gap(160)+tbl(G,rows)+`<w:p><w:pPr><w:spacing w:before="0" w:after="0"/></w:pPr><w:r><w:br w:type="page"/></w:r></w:p>`+tbl(EG,er)+mt+
     `<w:p/><w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="620" w:right="720" w:bottom="620" w:left="720" w:header="360" w:footer="360" w:gutter="0"/></w:sectPr>`;
   const NS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"';
   const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
